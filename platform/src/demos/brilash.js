@@ -40,7 +40,7 @@ export default {
     { platform: 'instagram', href: 'https://instagram.com/insumosbrilash' },
     { platform: 'whatsapp',  href: WHATSAPP },
   ],
-  sections: ['hero', 'catalogo', 'envios', 'contacto'],
+  sections: ['hero', 'nosotros', 'catalogo', 'envios', 'contacto'],
   nav: {
     logo,
     initials: 'B',
@@ -50,6 +50,7 @@ export default {
     desktopOverlay: true,
     // Los enlaces de escritorio apuntan a secciones que aún no existen: no hacen nada hasta que se construyan
     desktopLinks: [
+      { label: 'Nosotros',        href: '#nosotros' },
       { label: 'Catálogo',        href: '#catalogo' },
       { label: 'Envíos y pagos',  href: '#envios' },
       { label: 'Contacto',        href: '#contacto' },
@@ -77,8 +78,32 @@ export default {
   },
 
   // Secciones provisionales, solo para hacer scroll. Se sustituyen una a una por las reales
-  // Claro, negro y rosa suave: el reparto de fondos de la landing
-  catalogo: { id: 'catalogo', title: 'Catálogo' },
-  envios:   { id: 'envios',   title: 'Envíos y pagos', tone: 'negro' },
-  contacto: { id: 'contacto', title: 'Contacto',       tone: 'rosa' },
+  // Quiénes somos: frases grandes escalonadas. Textos de demo, editables
+  nosotros: {
+    id: 'nosotros',
+    label: 'Quiénes somos',
+    statements: [
+      { text: 'Importamos directo.', underline: 'directo' },
+      { text: 'Vendemos al por mayor y al por menor.', underline: 'por mayor' },
+      { text: 'Enviamos a toda España y Europa.', underline: 'Europa' },
+    ],
+    text: 'Traemos pestañas, pegamentos y pinzas directamente de origen, sin intermediarios, para que quien trabaja con ellos pague un precio justo. Estamos en Barcelona y atendemos por WhatsApp.',
+    link: { label: 'Escríbenos por WhatsApp', href: WHATSAPP },
+  },
+
+  // Envíos y pagos: un párrafo editorial sobre fondo negro. Las palabras entre *asteriscos* van en cursiva. Textos de demo, editables
+  envios: {
+    id: 'envios',
+    title: 'Envíos y pagos',
+    blocks: [
+      { label: 'Envíos', text: '*A domicilio* en Barcelona. Por *Correos* a toda España y Europa. Con *contrareembolso* pagas en efectivo cuando lo recibes.' },
+      { label: 'Pagos',  text: 'Con *tarjeta*, a través de *Vinted* o *Wallapop*. También por *PayPal*, *Bizum* o en *efectivo*.' },
+    ],
+    image: { src: px(5128089, 720, 960), alt: 'Tres pinzas curvas sobre mármol' },
+    closing: '¿Eres lashista principiante? Aquí tienes todo lo que necesitas.',
+  },
+
+  // Provisionales. Fondos que alternan: claro (quiénes somos), rosa suave (catálogo), negro (envíos) y claro (contacto)
+  catalogo: { id: 'catalogo', title: 'Catálogo', tone: 'rosa' },
+  contacto: { id: 'contacto', title: 'Contacto' },
 }
