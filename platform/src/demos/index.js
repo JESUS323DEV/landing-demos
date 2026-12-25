@@ -15,8 +15,12 @@ import laca from './laca'
 // import hinode from './hinode' // oculta a propósito: hero de rueda ligado a la cocina japonesa; falta una versión genérica (ver disenos_ocultos.md en la memoria)
 import almendra from './almendra'
 import mirada from './mirada'
+import brilash from './brilash'
 export const demos = [lauraVidal, animaTattoo, senorio, lianaBar, laca, almendra, mirada, barberia, caramela, brote, brasaViva, intiStreet, dulceLima, elSaborDeCasa]
 
+// Demos privadas: se abren por su dirección (/demo/brilash), pero no salen en el escaparate, ni en las flechas, ni en los estilos
+const privadas = [brilash]
+
 export function getDemoBySlug(slug) {
-  return demos.find(d => d.slug === slug) ?? null
+  return [...demos, ...privadas].find(d => d.slug === slug) ?? null
 }

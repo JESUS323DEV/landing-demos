@@ -6,6 +6,11 @@ export default function Navbar({ demo }) {
   const [open, setOpen] = useState(false)
   const transparent = demo.nav?.transparent ?? false
   const heroDark    = demo.hero?.dark ?? false
+  // nav.desktopOverlay: solo en escritorio, la barra es transparente sobre la foto de la portada, con enlaces centrados
+  // (nav.desktopLinks, si existen) que se subrayan al pasar el ratón y en la sección donde estás. En móvil no cambia nada
+  const desktopOpt   = demo.nav?.desktopOverlay ?? false
+  const desktopLinks = demo.nav?.desktopLinks ?? demo.nav.links
+  const [activeHref, setActiveHref] = useState(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
@@ -13,37 +18,69 @@ export default function Navbar({ demo }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Sección activa: la que cruza la franja central de la pantalla. Solo enlaces a secciones que existen
+  useEffect(() => {
+    if (!desktopOpt) return
+    const els = desktopLinks
+      .filter(l => l.href.startsWith('#'))
+      .map(l => document.querySelector(l.href))
+      .filter(Boolean)
+    if (!els.length) return
+    const obs = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) setActiveHref(`#${e.target.id}`) }),
+      { rootMargin: '-40% 0px -55% 0px' },
+    )
+    els.forEach(el => obs.observe(el))
+    return () => obs.disconnect()
+  }, [desktopOpt, demo])
+
   const overlayActive = transparent && !scrolled
+  const deskOverlay   = desktopOpt && !scrolled
 
   const navBg = transparent
     ? scrolled
       ? 'bg-demo-bg/95 backdrop-blur-md shadow-sm'
       : heroDark ? 'bg-demo-accent backdrop-blur-sm' : 'bg-transparent'
-    : 'bg-demo-bg/95 backdrop-blur-md border-b border-demo-primary/10'
+    : 'bg-demo-bg/95 backdrop-blur-md border-b border-demo-primary/10' + (deskOverlay ? ' md:bg-transparent md:backdrop-blur-none md:border-transparent' : '')
 
-  const textColor  = overlayActive ? 'text-white'    : 'text-demo-text'
+  const textColor  = (overlayActive ? 'text-white'    : 'text-demo-text') + (deskOverlay ? ' md:text-white' : '')
   const mutedColor = overlayActive ? 'text-white/70' : 'text-demo-muted'
   const hamBg      = overlayActive ? 'bg-white'      : 'bg-demo-text'
 
+  // Enlaces de escritorio: con desktopOverlay llevan subrayado animado y el de la sección activa se marca
+  const linkClass = href => {
+    if (!desktopOpt) return `${mutedColor} hover:text-demo-primary`
+    const on = activeHref === href
+    const color = deskOverlay ? (on ? 'text-white' : 'text-white/75 hover:text-white') : (on ? 'text-demo-text' : 'text-demo-muted hover:text-demo-text')
+    const line = 'relative after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300'
+    return `${color} ${line} ${on ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'}`
+  }
+
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${navBg}`}>
-      <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <div className="relative max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
 
-        {/* Logo */}
+        {/* Logo: con nav.logo (imagen) se enseña el logo; si no, las iniciales en un círculo */}
         <div className="flex min-w-0 items-center gap-2.5">
-          <a href="#hero" aria-label={demo.name} className="w-9 h-9 rounded-full bg-demo-primary flex items-center justify-center flex-shrink-0">
-            <span className="font-demo-heading text-demo-bg text-sm font-bold leading-none">
-              {demo.nav?.initials ?? demo.name.slice(0, 2).toUpperCase()}
-            </span>
-          </a>
-          <a href="#hero" className={`truncate font-demo-heading text-sm leading-tight tracking-wide ${textColor}`}>{demo.name}</a>
+          {demo.nav?.logo ? (
+            <a href="#hero" aria-label={demo.name} className="flex-shrink-0">
+              <img src={demo.nav.logo} alt="" className="h-11 w-11 rounded-full" />
+            </a>
+          ) : (
+            <a href="#hero" aria-label={demo.name} className="w-9 h-9 rounded-full bg-demo-primary flex items-center justify-center flex-shrink-0">
+              <span className="font-demo-heading text-demo-bg text-sm font-bold leading-none">
+                {demo.nav?.initials ?? demo.name.slice(0, 2).toUpperCase()}
+              </span>
+            </a>
+          )}
+          <a href="#hero" className={`truncate font-demo-heading leading-tight tracking-wide ${demo.nav?.logo ? 'text-lg font-semibold' : 'text-sm'} ${textColor}`}>{demo.name}</a>
         </div>
 
         {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-8">
-          {demo.nav.links.map(link => (
+        <ul className={`hidden md:flex items-center gap-8${desktopOpt ? ' md:absolute md:left-1/2 md:-translate-x-1/2' : ''}`}>
+          {desktopLinks.map(link => (
             <li key={link.href}>
-              <a href={link.href} className={`text-sm font-demo-body tracking-wide hover:text-demo-primary transition-colors ${mutedColor}`}>
+              <a href={link.href} className={`text-sm font-demo-body tracking-wide transition-colors ${linkClass(link.href)}`}>
                 {link.label}
               </a>
             </li>
@@ -52,7 +89,7 @@ export default function Navbar({ demo }) {
 
         {/* Desktop: redes sociales + CTA */}
         <div className="hidden md:flex items-center gap-3">
-          <SocialLinks social={demo.social} size="sm" light={overlayActive} />
+          <SocialLinks social={demo.social} size="sm" light={overlayActive || deskOverlay} />
           {demo.nav?.cta && (
             <a
               href={demo.nav.cta.href}

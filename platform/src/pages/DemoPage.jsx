@@ -18,6 +18,7 @@ import {
   ContactSection,
   RecipesSection,
   OrderFormSection,
+  PlaceholderSection,
 } from '../sections'
 
 const SECTION_MAP = {
@@ -32,6 +33,10 @@ const SECTION_MAP = {
   contact:  ContactSection,
   recipes:  RecipesSection,
   order:    OrderFormSection,
+  // Secciones provisionales (solo para hacer scroll mientras se construye la landing de una demo)
+  catalogo: PlaceholderSection,
+  envios:   PlaceholderSection,
+  contacto: PlaceholderSection,
 }
 
 export default function DemoPage() {

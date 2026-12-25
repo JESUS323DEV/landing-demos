@@ -30,6 +30,16 @@
   to   { opacity: 1; transform: none; }
 }
 
+/* Entrada del titular (sube desde una máscara) y del resto del texto de la portada "fullbleed-vivo" */
+@keyframes subir {
+  from { transform: translateY(105%); }
+  to   { transform: none; }
+}
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
 /* Pantalla de transición entre grupos de demos (DemoPager) */
 @keyframes fadeInOut {
   0%   { opacity: 0; }
