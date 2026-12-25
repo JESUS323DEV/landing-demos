@@ -34,6 +34,7 @@ export default function PedidoModal({ c, paso, setPaso }) {
     const enlace = `${c.demo.tienda.whatsapp}?text=${encodeURIComponent(mensaje(c))}`
     window.open(enlace, '_blank', 'noopener')
     setUrl(enlace)
+    c.guardarPedido()
     c.vaciar()
     setPaso(3)
   }

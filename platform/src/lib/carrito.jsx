@@ -4,6 +4,7 @@ import CarritoPanel from '../components/CarritoPanel'
 /* Carrito de una demo con tienda (demo.tienda).
    Se guarda en el navegador (localStorage) por demo, así que sobrevive a recargas y a cambiar de página.
    El precio al por mayor se aplica por producto: desde mayor.desde unidades del mismo, esa línea usa mayor.precio.
+   También recuerda el último pedido enviado (guardarPedido) para poder repetirlo con un botón (repetirUltimo).
    Los importes se calculan en céntimos para no arrastrar decimales.
    Uso: <CarritoProvider demo={demo}> envuelve la página; useCarrito() devuelve el carrito (o null si la demo no tiene tienda). */
 
@@ -15,6 +16,7 @@ export const precioUnitario = (p, cantidad) => (p.mayor && cantidad >= p.mayor.d
 
 const MAX = 99
 const clave = slug => `carrito-${slug}`
+const clavePedido = slug => `pedido-${slug}`
 
 function leer(slug) {
   try {
@@ -25,15 +27,30 @@ function leer(slug) {
   }
 }
 
+function leerPedido(slug) {
+  try {
+    const v = JSON.parse(localStorage.getItem(clavePedido(slug)) ?? 'null')
+    return v && typeof v === 'object' && v.cantidades ? v : null
+  } catch {
+    return null
+  }
+}
+
 export function CarritoProvider({ demo, children }) {
   const productos = demo.tienda?.productos
   const [cantidades, setCantidades] = useState(() => (productos ? leer(demo.slug) : {}))
   const [abierto, setAbierto] = useState(false)
+  const [ultimo, setUltimo] = useState(() => (productos ? leerPedido(demo.slug) : null)) // { fecha, cantidades }
 
   useEffect(() => {
     if (!productos) return
     try { localStorage.setItem(clave(demo.slug), JSON.stringify(cantidades)) } catch { /* sin almacenamiento: el carrito vive solo en esta visita */ }
   }, [cantidades, demo.slug, productos])
+
+  useEffect(() => {
+    if (!productos || !ultimo) return
+    try { localStorage.setItem(clavePedido(demo.slug), JSON.stringify(ultimo)) } catch { /* ídem */ }
+  }, [ultimo, demo.slug, productos])
 
   const valor = useMemo(() => {
     if (!productos) return null
@@ -52,9 +69,26 @@ export function CarritoProvider({ demo, children }) {
         else delete nuevo[id]
         return nuevo
       })
+    // Último pedido, con los precios de hoy y solo con los productos que siguen existiendo
+    const lineasUltimo = ultimo
+      ? productos
+          .filter(p => ultimo.cantidades[p.id] > 0)
+          .map(p => ({ producto: p, cantidad: ultimo.cantidades[p.id] }))
+      : []
+    const ultimoPedido = lineasUltimo.length
+      ? {
+          fecha: ultimo.fecha,
+          count: lineasUltimo.reduce((s, l) => s + l.cantidad, 0),
+          total: lineasUltimo.reduce((s, l) => s + Math.round(precioUnitario(l.producto, l.cantidad) * 100) * l.cantidad, 0) / 100,
+          cantidades: Object.fromEntries(lineasUltimo.map(l => [l.producto.id, l.cantidad])),
+        }
+      : null
     return {
       demo,
       lineas,
+      ultimoPedido,
+      guardarPedido: () => setUltimo({ fecha: new Date().toISOString(), cantidades }),
+      repetirUltimo: () => ultimoPedido && setCantidades({ ...ultimoPedido.cantidades }),
       count: lineas.reduce((s, l) => s + l.cantidad, 0),
       subtotal: lineas.reduce((s, l) => s + l.centimos, 0) / 100,
       cantidad: id => cantidades[id] ?? 0,
@@ -66,7 +100,7 @@ export function CarritoProvider({ demo, children }) {
       abrir: () => setAbierto(true),
       cerrar: () => setAbierto(false),
     }
-  }, [productos, cantidades, abierto, demo])
+  }, [productos, cantidades, ultimo, abierto, demo])
 
   if (!valor) return children
   return (

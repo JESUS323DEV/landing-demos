@@ -4,7 +4,7 @@ import { tienda } from './brilashProductos'
 
 const px = (id, w, h) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}&h=${h}&fit=crop`
 
-const WHATSAPP = 'https://wa.me/34600000000'
+const WHATSAPP = 'https://wa.me/34666271939'
 const TIENDA = '/demo/brilash/tienda'
 
 /* Demo privada de Insumos Brilash (insumos para profesionales de las pestañas).

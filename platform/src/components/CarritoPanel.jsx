@@ -8,11 +8,16 @@ import PedidoModal from './PedidoModal'
    Lista de productos con cantidad, subtotal y aviso del precio al por mayor.
    "Enviar pedido" abre un modal de dos pasos (confirmar y resumen) que acaba abriendo WhatsApp con el pedido escrito. */
 
+const SECUNDARIO =
+  'w-full rounded-full border border-demo-text/30 px-4 py-3.5 font-demo-body text-base font-semibold text-demo-text transition-colors hover:border-demo-text hover:bg-demo-text hover:text-demo-bg'
+
+const fechaCorta = iso => new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })
+
 export default function CarritoPanel() {
   const c = useCarrito()
   const cerrarRef = useRef(null)
   const { abierto, cerrar } = c
-  const [confirmando, setConfirmando] = useState(false)
+  const [accion, setAccion] = useState(null) // pregunta abierta en el pie: 'vaciar' o 'repetir'
   const [paso, setPaso] = useState(0)
   const pasoRef = useRef(0)
   pasoRef.current = paso
@@ -20,7 +25,7 @@ export default function CarritoPanel() {
   // Al cerrar el panel, o al quedarse sin productos, se olvida la confirmación de vaciar
   useEffect(() => {
     if (!abierto || c.lineas.length === 0) {
-      setConfirmando(false)
+      setAccion(null)
       // Con el carrito vacío se cierra el modal, salvo en el paso 3, que se enseña justo después de enviar
       if (!abierto || pasoRef.current !== 3) setPaso(0)
     }
@@ -83,6 +88,14 @@ export default function CarritoPanel() {
             >
               Ver el catálogo
             </Link>
+            {c.ultimoPedido && (
+              <div className="mt-10 border-t border-demo-text/10 pt-6">
+                <p className="font-demo-body text-sm text-demo-muted">
+                  Tu último pedido, del {fechaCorta(c.ultimoPedido.fecha)}: {c.ultimoPedido.count} {c.ultimoPedido.count === 1 ? 'producto' : 'productos'} por {eur(c.ultimoPedido.total)}.
+                </p>
+                <button type="button" onClick={c.repetirUltimo} className={`${SECUNDARIO} mt-4`}>Repetir último pedido</button>
+              </div>
+            )}
           </div>
         ) : (
           <>
@@ -129,24 +142,29 @@ export default function CarritoPanel() {
               >
                 Enviar pedido
               </button>
-              {confirmando ? (
-                <div className="mt-4 flex items-center justify-center gap-6 font-demo-body text-base">
-                  <span className="text-demo-muted">¿Vaciar el carrito?</span>
-                  <button type="button" onClick={() => { c.vaciar(); setConfirmando(false) }} className="font-semibold text-demo-primary underline underline-offset-4 hover:opacity-80">
-                    Sí, vaciar
+              {accion ? (
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-demo-body text-base">
+                  <span className="text-demo-muted">{accion === 'vaciar' ? '¿Vaciar el carrito?' : '¿Cambiar el carrito por el último pedido?'}</span>
+                  <button
+                    type="button"
+                    onClick={() => { if (accion === 'vaciar') c.vaciar(); else c.repetirUltimo(); setAccion(null) }}
+                    className="font-semibold text-demo-primary underline underline-offset-4 hover:opacity-80"
+                  >
+                    {accion === 'vaciar' ? 'Sí, vaciar' : 'Sí, cambiar'}
                   </button>
-                  <button type="button" onClick={() => setConfirmando(false)} className="text-demo-muted underline underline-offset-4 hover:text-demo-text">
+                  <button type="button" onClick={() => setAccion(null)} className="text-demo-muted underline underline-offset-4 hover:text-demo-text">
                     Cancelar
                   </button>
                 </div>
               ) : (
-                <button
-                  type="button"
-                  onClick={() => setConfirmando(true)}
-                  className="mt-4 w-full rounded-full border border-demo-text/30 px-8 py-3.5 font-demo-body text-base font-semibold text-demo-text transition-colors hover:border-demo-text hover:bg-demo-text hover:text-demo-bg"
-                >
-                  Vaciar carrito
-                </button>
+                <div className={`mt-4 grid gap-3 ${c.ultimoPedido ? 'grid-cols-2' : ''}`}>
+                  <button type="button" onClick={() => setAccion('vaciar')} className={SECUNDARIO}>Vaciar carrito</button>
+                  {c.ultimoPedido && (
+                    <button type="button" onClick={() => setAccion('repetir')} aria-label="Repetir el último pedido" className={SECUNDARIO}>
+                      Repetir último
+                    </button>
+                  )}
+                </div>
               )}
             </footer>
           </>
