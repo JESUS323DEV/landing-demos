@@ -24,6 +24,7 @@ import {
   EnviosPagosSection,
   FaqSection,
   ContactoSection,
+  DestacadosSection,
 } from '../sections'
 
 const SECTION_MAP = {
@@ -41,7 +42,7 @@ const SECTION_MAP = {
   nosotros: NosotrosSection,
   envios:   EnviosPagosSection,
   // Secciones provisionales (solo para hacer scroll mientras se construye la landing de una demo)
-  catalogo: PlaceholderSection,
+  catalogo: DestacadosSection,
   faq:      FaqSection,
   contacto: ContactoSection,
 }

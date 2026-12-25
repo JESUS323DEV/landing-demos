@@ -4,9 +4,9 @@ import { getDemoBySlug } from '../demos'
 import { applyTheme, resetTheme } from '../lib/applyTheme'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import BotonAnadir from '../components/BotonAnadir'
+import TarjetaProducto from '../components/TarjetaProducto'
 import ProductoModal from '../components/ProductoModal'
-import { CarritoProvider, eur } from '../lib/carrito'
+import { CarritoProvider } from '../lib/carrito'
 
 /* Página de catálogo de una demo con tienda (demo.tienda).
    Categorías como enlaces de texto, buscador y orden con una línea fina, y rejilla de productos.
@@ -87,7 +87,7 @@ function Tienda({ demo }) {
 
   return (
     <div className="min-h-screen bg-demo-bg">
-      <Navbar demo={demo} enPortada={false} />
+      <Navbar demo={demo} enPortada={false} activo="#catalogo" />
 
       <main className="mx-auto max-w-7xl px-5 pb-28 pt-28 md:pb-40 md:pt-36">
         <h1 className="font-demo-heading text-[clamp(2.4rem,6vw,4.8rem)] leading-[1.05] tracking-tight text-demo-text">{t.title}</h1>
@@ -151,26 +151,7 @@ function Tienda({ demo }) {
           <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-14 md:grid-cols-3 md:gap-x-6 md:gap-y-14 lg:grid-cols-4">
             {productos.map(p => (
               <li key={p.id}>
-                <article className="group">
-                  <button type="button" onClick={() => setVer(p)} aria-label={`Ver ${p.nombre}`} className="block w-full text-left">
-                    <div className="aspect-[4/5] overflow-hidden bg-demo-surface">
-                      <img
-                        src={p.imagen}
-                        alt=""
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                      />
-                    </div>
-                    <span className="mt-4 block font-demo-heading text-[clamp(1.05rem,2.4vw,1.35rem)] leading-snug tracking-tight text-demo-text">{p.nombre}</span>
-                    <span className="mt-2 block font-demo-body text-base font-semibold text-demo-text">{eur(p.precio)}</span>
-                    {p.mayor && (
-                      <span className="mt-0.5 block font-demo-body text-sm text-demo-muted">
-                        Desde {p.mayor.desde} uds. <span className="text-demo-primary">{eur(p.mayor.precio)}</span>
-                      </span>
-                    )}
-                  </button>
-                  <div className="mt-4"><BotonAnadir producto={p} /></div>
-                </article>
+                <TarjetaProducto producto={p} onVer={setVer} />
               </li>
             ))}
           </ul>

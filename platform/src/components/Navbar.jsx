@@ -15,7 +15,8 @@ function IconoCarrito({ className }) {
 
 // enPortada: false cuando la barra se pinta en otra página (la tienda): va sólida desde el principio, el botón del carrito
 // se ve siempre y los enlaces a secciones vuelven a la portada y bajan hasta ellas
-export default function Navbar({ demo, enPortada = true }) {
+// activo: enlace que se marca como actual (por ejemplo '#catalogo' en la tienda), en vez del que detecta el scroll
+export default function Navbar({ demo, enPortada = true, activo }) {
   const [scrolledRaw, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [pastHeroRaw, setPastHero] = useState(false)
@@ -107,7 +108,7 @@ export default function Navbar({ demo, enPortada = true }) {
   // Enlaces de escritorio: con desktopOverlay llevan subrayado animado y el de la sección activa se marca
   const linkClass = href => {
     if (!desktopOpt) return `${mutedColor} hover:text-demo-primary`
-    const on = activeHref === href
+    const on = (activo ?? activeHref) === href
     const color = deskOverlay ? (on ? 'text-white' : 'text-white/75 hover:text-white') : (on ? 'text-demo-text' : 'text-demo-muted hover:text-demo-text')
     const line = 'relative after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300'
     return `${color} ${line} ${on ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'}`
@@ -198,7 +199,7 @@ export default function Navbar({ demo, enPortada = true }) {
         >
           <ul className="px-6 pt-4">
             {desktopLinks.map((link, i) => {
-              const on = activeHref === link.href
+              const on = (activo ?? activeHref) === link.href
               return (
                 <li
                   key={link.href}

@@ -44,7 +44,7 @@ export default {
     { platform: 'tiktok',    href: 'https://tiktok.com/@insumosbrilash' },
     { platform: 'facebook',  href: 'https://facebook.com/insumosbrilash' },
   ],
-  sections: ['hero', 'nosotros', 'envios', 'faq', 'contacto'],
+  sections: ['hero', 'nosotros', 'catalogo', 'envios', 'faq', 'contacto'],
   nav: {
     logo,
     initials: 'B',
@@ -60,7 +60,7 @@ export default {
     // Los enlaces de escritorio apuntan a secciones que aún no existen: no hacen nada hasta que se construyan
     desktopLinks: [
       { label: 'Nosotros',        href: '#nosotros' },
-      { label: 'Catálogo',        href: TIENDA },
+      { label: 'Catálogo',        href: '#catalogo' },
       { label: 'Envíos y pagos',  href: '#envios' },
       { label: 'Preguntas',       href: '#faq' },
       { label: 'Contacto',        href: '#contacto' },
@@ -89,7 +89,7 @@ export default {
       { src: px(5128261, 1800, 1200), alt: 'Cajas de pestañas apiladas con su curvatura y grosor' },
       { src: px(5128089, 1800, 1200), alt: 'Tres pinzas curvas sobre mármol' },
     ],
-    cta: { label: 'Ver catálogo', href: TIENDA },
+    cta: { label: 'Ver catálogo', href: '#catalogo' },
     ctaSecondary: { label: 'Contacto', href: '#contacto' },
   },
 
@@ -103,7 +103,7 @@ export default {
       { text: 'Seguimos creciendo y aprendiendo, con atención personalizada y envíos a diferentes destinos.', underline: 'aprendiendo' },
     ],
     text: 'Acompañamos a quienes empiezan y a quienes ya viven de ello.\nDesde Barcelona, queremos llegar cada vez más lejos.',
-    link: { label: 'Ver catálogo', href: TIENDA },
+    link: { label: 'Ver catálogo', href: '#catalogo' },
   },
 
   // Envíos y pagos: un párrafo editorial sobre fondo negro. Las palabras entre *asteriscos* van en cursiva. Textos de demo, editables
@@ -119,6 +119,15 @@ export default {
   },
 
   tienda: { ...tienda, whatsapp: WHATSAPP },
+
+  // Resumen de la tienda en la portada: 6 productos y un botón al catálogo completo
+  catalogo: {
+    id: 'catalogo',
+    title: 'Productos destacados',
+    productos: [1, 3, 7, 8, 14, 15].map(id => tienda.productos.find(p => p.id === id)),
+    categorias: tienda.categorias,
+    cta: { label: 'Ver catálogo completo', href: TIENDA },
+  },
 
   faq: {
     id: 'faq',
