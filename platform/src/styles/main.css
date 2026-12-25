@@ -46,3 +46,14 @@
   75%  { opacity: 1; }
   100% { opacity: 0; }
 }
+
+/* Contador del carrito: pequeño rebote al cambiar el número */
+@keyframes rebote {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.rebote { animation: rebote 400ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .rebote { animation: none; }
+}

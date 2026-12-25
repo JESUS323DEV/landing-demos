@@ -49,6 +49,8 @@ export default {
     subtitle: 'Insumos para pestañas',
     // Redes con sus colores originales, y sin botón en la barra
     socialColor: true,
+    // Menú móvil propio: enlaces grandes con animación y las redes dentro
+    mobileMenu: true,
     // Carrito a la derecha de las redes en escritorio. Aún sin función; count es el número de productos
     cart: { count: 0 },
     // Barra de escritorio transparente sobre la foto, con enlaces centrados. En móvil la barra no cambia

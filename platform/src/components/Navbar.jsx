@@ -1,9 +1,20 @@
 import { useState, useEffect } from 'react'
 import { SocialLinks } from './SocialIcons'
 
+function IconoCarrito({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="8" cy="21" r="1" />
+      <circle cx="19" cy="21" r="1" />
+      <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+    </svg>
+  )
+}
+
 export default function Navbar({ demo }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [pastHero, setPastHero] = useState(false)
   const transparent = demo.nav?.transparent ?? false
   const heroDark    = demo.hero?.dark ?? false
   // nav.desktopOverlay: solo en escritorio, la barra es transparente sobre la foto de la portada, con enlaces centrados
@@ -11,12 +22,35 @@ export default function Navbar({ demo }) {
   const desktopOpt   = demo.nav?.desktopOverlay ?? false
   const desktopLinks = demo.nav?.desktopLinks ?? demo.nav.links
   const [activeHref, setActiveHref] = useState(null)
+  // nav.mobileMenu: menú móvil propio (pantalla completa con los enlaces de desktopLinks y las redes dentro).
+  // Sin esta opción, el menú móvil de siempre
+  const mobileMenu = demo.nav?.mobileMenu ?? false
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 60)
+      setPastHero(window.scrollY > window.innerHeight * 0.7)
+    }
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // Menú móvil propio abierto: sin scroll de fondo, se cierra con Escape y al pasar a escritorio
+  useEffect(() => {
+    if (!mobileMenu || !open) return
+    document.body.style.overflow = 'hidden'
+    const onKey = e => { if (e.key === 'Escape') setOpen(false) }
+    const mq = window.matchMedia('(min-width: 768px)')
+    const onChange = () => { if (mq.matches) setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    mq.addEventListener('change', onChange)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+      mq.removeEventListener('change', onChange)
+    }
+  }, [mobileMenu, open])
 
   // Sección activa: la que cruza la franja central de la pantalla. Solo enlaces a secciones que existen
   useEffect(() => {
@@ -56,7 +90,10 @@ export default function Navbar({ demo }) {
     return `${color} ${line} ${on ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'}`
   }
 
+  const cartCount = demo.nav?.cart?.count ?? 0
+
   return (
+    <>
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${navBg}`}>
       <div className="relative max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
 
@@ -99,11 +136,7 @@ export default function Navbar({ demo }) {
                 aria-label="Carrito"
                 className={`relative flex h-8 w-8 items-center justify-center transition-transform hover:scale-110 ${deskOverlay ? 'text-white' : 'text-demo-text'}`}
               >
-                <svg className="h-[1.3rem] w-[1.3rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="8" cy="21" r="1" />
-                  <circle cx="19" cy="21" r="1" />
-                  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
-                </svg>
+                <IconoCarrito className="h-[1.3rem] w-[1.3rem]" />
                 {(demo.nav.cart.count ?? 0) > 0 && (
                   <span className="absolute -right-1 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-demo-accent px-1 font-demo-body text-[0.65rem] font-semibold leading-none text-white">
                     {demo.nav.cart.count}
@@ -124,8 +157,8 @@ export default function Navbar({ demo }) {
 
         {/* Móvil: las redes sociales y, a su derecha, el botón del menú */}
         <div className="md:hidden flex flex-shrink-0 items-center gap-1">
-          <SocialLinks social={demo.social?.filter(s => ['instagram', 'tiktok', 'facebook'].includes(s.platform))} size="sm" muted={!overlayActive} light={overlayActive} color={demo.nav?.socialColor} />
-          <button onClick={() => setOpen(o => !o)} className="p-2 flex flex-col gap-1.5" aria-label="Menu">
+          {!mobileMenu && <SocialLinks social={demo.social?.filter(s => ['instagram', 'tiktok', 'facebook'].includes(s.platform))} size="sm" muted={!overlayActive} light={overlayActive} color={demo.nav?.socialColor} />}
+          <button onClick={() => setOpen(o => !o)} className="p-2 flex flex-col gap-1.5" aria-label="Menu" aria-expanded={open}>
             <span className={`block h-0.5 w-6 transition-transform duration-200 ${hamBg} ${open ? 'translate-y-2 rotate-45' : ''}`} />
             <span className={`block h-0.5 w-6 transition-opacity duration-200 ${hamBg} ${open ? 'opacity-0' : ''}`} />
             <span className={`block h-0.5 w-6 transition-transform duration-200 ${hamBg} ${open ? '-translate-y-2 -rotate-45' : ''}`} />
@@ -133,8 +166,48 @@ export default function Navbar({ demo }) {
         </div>
       </div>
 
+      {/* Menú móvil propio (nav.mobileMenu): pantalla completa, enlaces grandes que entran uno a uno y redes abajo */}
+      {mobileMenu && (
+        <div
+          aria-hidden={!open}
+          className={`md:hidden fixed inset-x-0 top-16 z-40 flex h-[calc(100svh-4rem)] flex-col overflow-y-auto bg-demo-bg transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none ${open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'}`}
+        >
+          <ul className="px-6 pt-4">
+            {desktopLinks.map((link, i) => {
+              const on = activeHref === link.href
+              return (
+                <li
+                  key={link.href}
+                  className={`border-b border-demo-text/10 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
+                  style={{ transitionDelay: open ? `${150 + i * 70}ms` : '0ms' }}
+                >
+                  <a
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className={`group flex items-baseline justify-between py-5 font-demo-heading text-[clamp(1.9rem,8.5vw,2.6rem)] leading-tight tracking-tight ${on ? 'italic text-demo-primary' : 'text-demo-text'}`}
+                  >
+                    {link.label}
+                    <span aria-hidden="true" className="font-demo-body text-xl text-demo-text/30 transition-transform duration-300 group-active:translate-x-1">→</span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+
+          {demo.social?.length > 0 && (
+            <div
+              className={`mt-auto px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-10 transition-opacity duration-500 ease-out motion-reduce:transition-none ${open ? 'opacity-100' : 'opacity-0'}`}
+              style={{ transitionDelay: open ? `${150 + desktopLinks.length * 70 + 60}ms` : '0ms' }}
+            >
+              <p className="mb-4 font-demo-body text-sm text-demo-muted">Síguenos</p>
+              <SocialLinks social={demo.social} size="md" muted color={demo.nav?.socialColor} />
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Mobile menu */}
-      {open && (
+      {!mobileMenu && open && (
         <div className="md:hidden fixed top-16 left-0 right-0 h-[calc(100vh-4rem)] bg-demo-bg overflow-y-auto z-40">
           <ul className="px-5 py-8 flex flex-col gap-6">
             {demo.nav.links.map(link => (
@@ -164,5 +237,27 @@ export default function Navbar({ demo }) {
         </div>
       )}
     </nav>
+
+    {/* Botón flotante del carrito (nav.cart), solo en móvil: aparece al pasar la portada y se esconde con el menú abierto.
+        Va fuera del <nav>, porque su desenfoque de fondo haría que "fixed" se midiera contra la barra */}
+    {demo.nav?.cart && (
+      <button
+        type="button"
+        aria-label="Carrito"
+        tabIndex={pastHero && !open ? 0 : -1}
+        className={`md:hidden fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-full bg-demo-text text-white shadow-[0_10px_28px_-8px_rgba(0,0,0,0.45)] transition-[opacity,transform] duration-500 ease-out active:scale-95 motion-reduce:transition-none ${pastHero && !open ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}
+      >
+        <IconoCarrito className="h-6 w-6" />
+        {cartCount > 0 && (
+          <span
+            key={cartCount}
+            className="rebote absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-demo-accent px-1.5 font-demo-body text-[0.7rem] font-semibold leading-none text-white"
+          >
+            {cartCount}
+          </span>
+        )}
+      </button>
+    )}
+    </>
   )
 }
