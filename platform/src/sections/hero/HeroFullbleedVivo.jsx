@@ -1,3 +1,4 @@
+import EnlaceInterno from '../../components/EnlaceInterno'
 import { useEffect, useState } from 'react'
 import Img from '../../components/Img'
 
@@ -108,7 +109,7 @@ export default function HeroFullbleedVivo({ config }) {
 
           <div className="mt-[clamp(2rem,1.4rem+1.6vw,2.75rem)] flex flex-col gap-3 min-[560px]:flex-row lg:mt-8" style={entra('aparecer', 1000)}>
             {botones.map((b, i) => (
-              <a
+              <EnlaceInterno
                 key={i}
                 href={b.href}
                 className={`${b.visible} items-center justify-center rounded-full px-[clamp(1.75rem,1rem+2vw,2.5rem)] py-[clamp(0.875rem,0.1rem+4vw,1.3rem)] font-demo-body text-[clamp(0.875rem,0.2rem+2.6vw,1.125rem)] font-semibold tracking-wide text-white lg:px-7 lg:py-3.5 lg:text-sm ${
@@ -118,7 +119,7 @@ export default function HeroFullbleedVivo({ config }) {
                 }`}
               >
                 {b.label}
-              </a>
+              </EnlaceInterno>
             ))}
           </div>
         </div>

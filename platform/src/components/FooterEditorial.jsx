@@ -48,10 +48,14 @@ export default function FooterEditorial({ demo, enPortada = true }) {
             <ul className="flex flex-col gap-3">
               {secciones.map((l) => (
                 <li key={l.href}>
-                  {enPortada ? (
+                  {enPortada && l.href.startsWith('#') ? (
                     <Enlace href={l.href}>{l.label}</Enlace>
                   ) : (
-                    <Link to={portada} state={{ ancla: l.href }} className={CLASE_ENLACE}>
+                    <Link
+                      to={l.href.startsWith('/') ? l.href : portada}
+                      state={l.href.startsWith('/') ? undefined : { ancla: l.href }}
+                      className={CLASE_ENLACE}
+                    >
                       {l.label}
                       <Raya />
                     </Link>

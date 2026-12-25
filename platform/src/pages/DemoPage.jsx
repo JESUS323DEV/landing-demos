@@ -6,6 +6,7 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import DemoPager from '../components/DemoPager'
 import DemoHomeButton from '../components/DemoHomeButton'
+import { CarritoProvider } from '../lib/carrito'
 import {
   HeroSection,
   AboutSection,
@@ -75,6 +76,7 @@ export default function DemoPage() {
   }
 
   return (
+    <CarritoProvider demo={demo}>
     <div className="bg-demo-bg">
       <Navbar demo={demo} />
       {demo.sections.map(key => {
@@ -86,5 +88,6 @@ export default function DemoPage() {
       <DemoPager demo={demo} />
       <DemoHomeButton slug={demo.slug} />
     </div>
+    </CarritoProvider>
   )
 }

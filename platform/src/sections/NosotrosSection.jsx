@@ -1,4 +1,5 @@
 import Reveal from '../components/Reveal'
+import EnlaceInterno from '../components/EnlaceInterno'
 
 /* ── Quiénes somos: frases grandes apiladas ──
    Tres o cuatro afirmaciones en tipografía grande, escalonadas hacia la derecha en escritorio, y debajo un párrafo corto
@@ -46,12 +47,12 @@ export default function NosotrosSection({ config }) {
               <p className="whitespace-pre-line font-demo-body text-[clamp(1rem,0.7rem+1.2vw,1.25rem)] leading-relaxed text-demo-muted lg:text-lg">{config.text}</p>
             )}
             {config.link && (
-              <a
+              <EnlaceInterno
                 href={config.link.href}
                 className="mt-6 inline-block font-demo-body text-[clamp(1rem,0.7rem+1.2vw,1.25rem)] font-semibold lg:text-base text-demo-primary underline underline-offset-4 transition-opacity hover:opacity-80"
               >
                 {config.link.label}
-              </a>
+              </EnlaceInterno>
             )}
           </Reveal>
         )}

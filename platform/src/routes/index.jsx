@@ -3,6 +3,7 @@ import HomePage from '../pages/HomePage'
 import DemoPage from '../pages/DemoPage'
 import StylePage from '../pages/StylePage'
 import LegalPage from '../pages/LegalPage'
+import TiendaPage from '../pages/TiendaPage'
 
 export const router = createBrowserRouter([
   {
@@ -12,6 +13,10 @@ export const router = createBrowserRouter([
   {
     path: '/estilos/:key',
     element: <StylePage />,
+  },
+  {
+    path: '/demo/:slug/tienda',
+    element: <TiendaPage />,
   },
   {
     path: '/demo/:slug/:pagina',

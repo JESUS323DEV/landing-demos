@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useCarrito } from '../lib/carrito'
 import { SocialLinks } from './SocialIcons'
 
 function IconoCarrito({ className }) {
@@ -11,10 +13,31 @@ function IconoCarrito({ className }) {
   )
 }
 
-export default function Navbar({ demo }) {
-  const [scrolled, setScrolled] = useState(false)
+// enPortada: false cuando la barra se pinta en otra página (la tienda): va sólida desde el principio, el botón del carrito
+// se ve siempre y los enlaces a secciones vuelven a la portada y bajan hasta ellas
+export default function Navbar({ demo, enPortada = true }) {
+  const [scrolledRaw, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const [pastHero, setPastHero] = useState(false)
+  const [pastHeroRaw, setPastHero] = useState(false)
+  const scrolled = scrolledRaw || !enPortada
+  const pastHero = pastHeroRaw || !enPortada
+  const navigate = useNavigate()
+  const carrito = useCarrito()
+  const portada = `/demo/${demo.slug}`
+  // Props de un enlace: en la portada, los anclas funcionan solos. Fuera, o si va a otra página (empieza por /), se navega con el router
+  const ir = href => {
+    const interno = href.startsWith('/')
+    if (!interno && enPortada) return { href }
+    return {
+      href: interno ? href : portada + href,
+      onClick: e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+        e.preventDefault()
+        setOpen(false)
+        navigate(interno ? href : portada, interno ? undefined : { state: { ancla: href } })
+      },
+    }
+  }
   const transparent = demo.nav?.transparent ?? false
   const heroDark    = demo.hero?.dark ?? false
   // nav.desktopOverlay: solo en escritorio, la barra es transparente sobre la foto de la portada, con enlaces centrados
@@ -90,7 +113,7 @@ export default function Navbar({ demo }) {
     return `${color} ${line} ${on ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'}`
   }
 
-  const cartCount = demo.nav?.cart?.count ?? 0
+  const cartCount = carrito?.count ?? demo.nav?.cart?.count ?? 0
 
   return (
     <>
@@ -100,24 +123,24 @@ export default function Navbar({ demo }) {
         {/* Logo: con nav.logo (imagen) se enseña el logo; si no, las iniciales en un círculo */}
         <div className="flex min-w-0 items-center gap-2.5">
           {demo.nav?.logo ? (
-            <a href="#hero" aria-label={demo.name} className="flex-shrink-0">
+            <a {...ir('#hero')} aria-label={demo.name} className="flex-shrink-0">
               <img src={demo.nav.logo} alt="" className="h-11 w-11 rounded-full" />
             </a>
           ) : (
-            <a href="#hero" aria-label={demo.name} className="w-9 h-9 rounded-full bg-demo-primary flex items-center justify-center flex-shrink-0">
+            <a {...ir('#hero')} aria-label={demo.name} className="w-9 h-9 rounded-full bg-demo-primary flex items-center justify-center flex-shrink-0">
               <span className="font-demo-heading text-demo-bg text-sm font-bold leading-none">
                 {demo.nav?.initials ?? demo.name.slice(0, 2).toUpperCase()}
               </span>
             </a>
           )}
-          <a href="#hero" className={`truncate font-demo-heading leading-tight tracking-wide ${demo.nav?.logo ? 'text-lg font-semibold' : 'text-sm'} ${textColor}`}>{demo.name}</a>
+          <a {...ir('#hero')} className={`truncate font-demo-heading leading-tight tracking-wide ${demo.nav?.logo ? 'text-lg font-semibold' : 'text-sm'} ${textColor}`}>{demo.name}</a>
         </div>
 
         {/* Desktop links */}
         <ul className={`hidden ${mobileMenu ? 'lg:flex' : 'md:flex'} items-center gap-8${desktopOpt ? (mobileMenu ? ' lg:absolute lg:left-1/2 lg:-translate-x-1/2' : ' md:absolute md:left-1/2 md:-translate-x-1/2') : ''}`}>
           {desktopLinks.map(link => (
             <li key={link.href}>
-              <a href={link.href} className={`text-sm font-demo-body tracking-wide transition-colors ${linkClass(link.href)}`}>
+              <a {...ir(link.href)} className={`text-sm font-demo-body tracking-wide transition-colors ${linkClass(link.href)}`}>
                 {link.label}
               </a>
             </li>
@@ -130,16 +153,17 @@ export default function Navbar({ demo }) {
           {demo.nav?.cart && (
             <>
               <span aria-hidden="true" className={`h-5 w-px transition-colors ${deskOverlay ? 'bg-white/35' : 'bg-demo-text/25'}`} />
-              {/* Todavía sin carrito: el contador sale de nav.cart.count y, cuando exista el sistema, se alimentará de él */}
+              {/* Con tienda, abre el carrito y el contador sale de él. Sin tienda, el contador sale de nav.cart.count */}
               <button
                 type="button"
+                onClick={carrito?.abrir}
                 aria-label="Carrito"
                 className={`relative flex h-8 w-8 items-center justify-center transition-transform hover:scale-110 ${deskOverlay ? 'text-white' : 'text-demo-text'}`}
               >
                 <IconoCarrito className="h-[1.3rem] w-[1.3rem]" />
-                {(demo.nav.cart.count ?? 0) > 0 && (
-                  <span className="absolute -right-1 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-demo-accent px-1 font-demo-body text-[0.65rem] font-semibold leading-none text-white">
-                    {demo.nav.cart.count}
+                {cartCount > 0 && (
+                  <span key={cartCount} className="rebote absolute -right-1 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-demo-accent px-1 font-demo-body text-[0.65rem] font-semibold leading-none text-white">
+                    {cartCount}
                   </span>
                 )}
               </button>
@@ -182,8 +206,8 @@ export default function Navbar({ demo }) {
                   style={{ transitionDelay: open ? `${150 + i * 70}ms` : '0ms' }}
                 >
                   <a
-                    href={link.href}
                     onClick={() => setOpen(false)}
+                    {...ir(link.href)}
                     className={`group flex items-baseline justify-between py-5 font-demo-heading text-[clamp(1.9rem,8.5vw,2.6rem)] leading-tight tracking-tight ${on ? 'italic text-demo-primary' : 'text-demo-text'}`}
                   >
                     {link.label}
@@ -243,6 +267,7 @@ export default function Navbar({ demo }) {
     {demo.nav?.cart && (
       <button
         type="button"
+        onClick={carrito?.abrir}
         aria-label="Carrito"
         tabIndex={pastHero && !open ? 0 : -1}
         className={`${mobileMenu ? 'lg:hidden' : 'md:hidden'} fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-full bg-demo-text text-white shadow-[0_10px_28px_-8px_rgba(0,0,0,0.45)] transition-[opacity,transform] duration-500 ease-out active:scale-95 motion-reduce:transition-none ${pastHero && !open ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}

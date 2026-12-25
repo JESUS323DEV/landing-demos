@@ -1,9 +1,11 @@
 import logo from '../assets/brilash/logo.png'
 import { legal } from './brilashLegal'
+import { tienda } from './brilashProductos'
 
 const px = (id, w, h) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}&h=${h}&fit=crop`
 
 const WHATSAPP = 'https://wa.me/34600000000'
+const TIENDA = '/demo/brilash/tienda'
 
 /* Demo privada de Insumos Brilash (insumos para profesionales de las pestañas).
    Se abre en /demo/brilash y no sale en el escaparate (ver demos/index.js).
@@ -42,7 +44,7 @@ export default {
     { platform: 'tiktok',    href: 'https://tiktok.com/@insumosbrilash' },
     { platform: 'facebook',  href: 'https://facebook.com/insumosbrilash' },
   ],
-  sections: ['hero', 'nosotros', 'catalogo', 'envios', 'faq', 'contacto'],
+  sections: ['hero', 'nosotros', 'envios', 'faq', 'contacto'],
   nav: {
     logo,
     initials: 'B',
@@ -58,7 +60,7 @@ export default {
     // Los enlaces de escritorio apuntan a secciones que aún no existen: no hacen nada hasta que se construyan
     desktopLinks: [
       { label: 'Nosotros',        href: '#nosotros' },
-      { label: 'Catálogo',        href: '#catalogo' },
+      { label: 'Catálogo',        href: TIENDA },
       { label: 'Envíos y pagos',  href: '#envios' },
       { label: 'Preguntas',       href: '#faq' },
       { label: 'Contacto',        href: '#contacto' },
@@ -87,7 +89,7 @@ export default {
       { src: px(5128261, 1800, 1200), alt: 'Cajas de pestañas apiladas con su curvatura y grosor' },
       { src: px(5128089, 1800, 1200), alt: 'Tres pinzas curvas sobre mármol' },
     ],
-    cta: { label: 'Ver catálogo', href: '#catalogo' },
+    cta: { label: 'Ver catálogo', href: TIENDA },
     ctaSecondary: { label: 'Contacto', href: '#contacto' },
   },
 
@@ -101,7 +103,7 @@ export default {
       { text: 'Seguimos creciendo y aprendiendo, con atención personalizada y envíos a diferentes destinos.', underline: 'aprendiendo' },
     ],
     text: 'Acompañamos a quienes empiezan y a quienes ya viven de ello.\nDesde Barcelona, queremos llegar cada vez más lejos.',
-    link: { label: 'Ver catálogo', href: '#catalogo' },
+    link: { label: 'Ver catálogo', href: TIENDA },
   },
 
   // Envíos y pagos: un párrafo editorial sobre fondo negro. Las palabras entre *asteriscos* van en cursiva. Textos de demo, editables
@@ -116,8 +118,7 @@ export default {
     closing: '¿Eres lashista principiante? Aquí tienes todo lo que necesitas.',
   },
 
-  // Provisional. Fondos que alternan: claro (quiénes somos), rosa suave (catálogo), negro (envíos) y claro (contacto)
-  catalogo: { id: 'catalogo', title: 'Catálogo', tone: 'rosa' },
+  tienda,
 
   faq: {
     id: 'faq',
