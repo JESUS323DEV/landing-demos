@@ -87,9 +87,31 @@ export default function Navbar({ demo }) {
           ))}
         </ul>
 
-        {/* Desktop: redes sociales + CTA */}
+        {/* Desktop: redes sociales + carrito (nav.cart) + CTA */}
         <div className="hidden md:flex items-center gap-3">
-          <SocialLinks social={demo.social} size="sm" light={overlayActive || deskOverlay} />
+          <SocialLinks social={demo.social} size="sm" light={overlayActive || deskOverlay} color={demo.nav?.socialColor} />
+          {demo.nav?.cart && (
+            <>
+              <span aria-hidden="true" className={`h-5 w-px transition-colors ${deskOverlay ? 'bg-white/35' : 'bg-demo-text/25'}`} />
+              {/* Todavía sin carrito: el contador sale de nav.cart.count y, cuando exista el sistema, se alimentará de él */}
+              <button
+                type="button"
+                aria-label="Carrito"
+                className={`relative flex h-8 w-8 items-center justify-center transition-transform hover:scale-110 ${deskOverlay ? 'text-white' : 'text-demo-text'}`}
+              >
+                <svg className="h-[1.3rem] w-[1.3rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="8" cy="21" r="1" />
+                  <circle cx="19" cy="21" r="1" />
+                  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+                </svg>
+                {(demo.nav.cart.count ?? 0) > 0 && (
+                  <span className="absolute -right-1 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-demo-accent px-1 font-demo-body text-[0.65rem] font-semibold leading-none text-white">
+                    {demo.nav.cart.count}
+                  </span>
+                )}
+              </button>
+            </>
+          )}
           {demo.nav?.cta && (
             <a
               href={demo.nav.cta.href}
@@ -102,7 +124,7 @@ export default function Navbar({ demo }) {
 
         {/* Móvil: las redes sociales y, a su derecha, el botón del menú */}
         <div className="md:hidden flex flex-shrink-0 items-center gap-1">
-          <SocialLinks social={demo.social?.filter(s => ['instagram', 'tiktok', 'facebook'].includes(s.platform))} size="sm" muted={!overlayActive} light={overlayActive} />
+          <SocialLinks social={demo.social?.filter(s => ['instagram', 'tiktok', 'facebook'].includes(s.platform))} size="sm" muted={!overlayActive} light={overlayActive} color={demo.nav?.socialColor} />
           <button onClick={() => setOpen(o => !o)} className="p-2 flex flex-col gap-1.5" aria-label="Menu">
             <span className={`block h-0.5 w-6 transition-transform duration-200 ${hamBg} ${open ? 'translate-y-2 rotate-45' : ''}`} />
             <span className={`block h-0.5 w-6 transition-opacity duration-200 ${hamBg} ${open ? 'opacity-0' : ''}`} />
@@ -135,7 +157,7 @@ export default function Navbar({ demo }) {
             )}
             {demo.social?.length > 0 && (
               <li className="pt-2 border-t border-demo-primary/10">
-                <SocialLinks social={demo.social} size="md" muted />
+                <SocialLinks social={demo.social} size="md" muted color={demo.nav?.socialColor} />
               </li>
             )}
           </ul>

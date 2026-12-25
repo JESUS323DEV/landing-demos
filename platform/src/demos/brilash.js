@@ -39,14 +39,18 @@ export default {
   },
   social: [
     { platform: 'instagram', href: 'https://instagram.com/insumosbrilash' },
-    { platform: 'whatsapp',  href: WHATSAPP },
+    { platform: 'tiktok',    href: 'https://tiktok.com/@insumosbrilash' },
+    { platform: 'facebook',  href: 'https://facebook.com/insumosbrilash' },
   ],
   sections: ['hero', 'nosotros', 'catalogo', 'envios', 'faq', 'contacto'],
   nav: {
     logo,
     initials: 'B',
     subtitle: 'Insumos para pestañas',
-    cta: { label: 'Pedir por WhatsApp', href: WHATSAPP },
+    // Redes con sus colores originales, y sin botón en la barra
+    socialColor: true,
+    // Carrito a la derecha de las redes en escritorio. Aún sin función; count es el número de productos
+    cart: { count: 0 },
     // Barra de escritorio transparente sobre la foto, con enlaces centrados. En móvil la barra no cambia
     desktopOverlay: true,
     // Los enlaces de escritorio apuntan a secciones que aún no existen: no hacen nada hasta que se construyan
