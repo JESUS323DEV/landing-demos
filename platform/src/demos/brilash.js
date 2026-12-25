@@ -118,7 +118,7 @@ export default {
     closing: '¿Eres lashista principiante? Aquí tienes todo lo que necesitas.',
   },
 
-  tienda,
+  tienda: { ...tienda, whatsapp: WHATSAPP },
 
   faq: {
     id: 'faq',

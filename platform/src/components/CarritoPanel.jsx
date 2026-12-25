@@ -2,27 +2,40 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCarrito, eur } from '../lib/carrito'
 import SelectorCantidad from './SelectorCantidad'
+import PedidoModal from './PedidoModal'
 
 /* Panel del carrito: entra por la derecha en escritorio (lg) y sube desde abajo en móvil.
    Lista de productos con cantidad, subtotal y aviso del precio al por mayor.
-   El botón "Enviar pedido" todavía no hace nada: la forma de enviar el pedido está sin decidir. */
+   "Enviar pedido" abre un modal de dos pasos (confirmar y resumen) que acaba abriendo WhatsApp con el pedido escrito. */
 
 export default function CarritoPanel() {
   const c = useCarrito()
   const cerrarRef = useRef(null)
   const { abierto, cerrar } = c
   const [confirmando, setConfirmando] = useState(false)
+  const [paso, setPaso] = useState(0)
+  const pasoRef = useRef(0)
+  pasoRef.current = paso
 
   // Al cerrar el panel, o al quedarse sin productos, se olvida la confirmación de vaciar
   useEffect(() => {
-    if (!abierto || c.lineas.length === 0) setConfirmando(false)
+    if (!abierto || c.lineas.length === 0) {
+      setConfirmando(false)
+      // Con el carrito vacío se cierra el modal, salvo en el paso 3, que se enseña justo después de enviar
+      if (!abierto || pasoRef.current !== 3) setPaso(0)
+    }
   }, [abierto, c.lineas.length])
 
   // Abierto: sin scroll de fondo, se cierra con Escape y el foco pasa al botón de cerrar
   useEffect(() => {
     if (!abierto) return
     document.body.style.overflow = 'hidden'
-    const onKey = e => { if (e.key === 'Escape') cerrar() }
+    // Con el modal abierto, Escape cierra solo el modal
+    const onKey = e => {
+      if (e.key !== 'Escape') return
+      if (pasoRef.current) setPaso(0)
+      else cerrar()
+    }
     window.addEventListener('keydown', onKey)
     cerrarRef.current?.focus()
     return () => {
@@ -111,6 +124,7 @@ export default function CarritoPanel() {
               </div>
               <button
                 type="button"
+                onClick={() => setPaso(1)}
                 className="mt-5 w-full rounded-full bg-demo-primary px-8 py-4 font-demo-body text-base font-semibold text-white transition-[filter] hover:brightness-90"
               >
                 Enviar pedido
@@ -138,6 +152,7 @@ export default function CarritoPanel() {
           </>
         )}
       </aside>
+      <PedidoModal c={c} paso={paso} setPaso={setPaso} />
     </div>
   )
 }
