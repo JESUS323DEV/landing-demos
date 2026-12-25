@@ -5,7 +5,7 @@ import Img from '../../components/Img'
    - Las fotos se turnan con un fundido y cada una se acerca despacio mientras se ve.
    - El titular sube línea a línea desde una máscara y después aparecen la descripción y los botones.
    - Con "reducir movimiento" activado en el sistema no hay turno de fotos, ni zoom, ni animación de entrada.
-   config: title, titleHighlight, description, cta, ctaSecondary, images[{ src, alt }], interval (ms, por defecto 6500) */
+   config: title, titleHighlight, titleUnderline (parte de titleHighlight que se subraya en rosa), description, cta, ctaSecondary, images[{ src, alt }], interval (ms, por defecto 6500) */
 const FADE = 1600
 const ZOOM = 9000
 
@@ -27,6 +27,9 @@ export default function HeroFullbleedVivo({ config }) {
     const id = setInterval(() => setActive(a => (a + 1) % images.length), config.interval ?? 6500)
     return () => clearInterval(id)
   }, [reduced, images.length, config.interval])
+
+  // titleUnderline: parte de titleHighlight que va subrayada en rosa
+  const subIdx = config.titleUnderline && config.titleHighlight ? config.titleHighlight.indexOf(config.titleUnderline) : -1
 
   const entra = (nombre, ms, extra = '') => (reduced ? undefined : { animation: `${nombre} 1s cubic-bezier(0.2, 0.7, 0.2, 1) ${ms}ms both${extra}` })
 
@@ -64,14 +67,26 @@ export default function HeroFullbleedVivo({ config }) {
             </span>
             {config.titleHighlight && (
               <span className="-mb-[0.14em] block overflow-hidden pb-[0.14em] pr-[0.1em]">
-                <em className="block font-normal italic" style={entra('subir', 380)}>{config.titleHighlight}</em>
+                <em className="block font-normal italic">
+                  {/* Toda la línea sube junta, con el subrayado ya puesto */}
+                  <span className="block" style={entra('subir', 380)}>
+                    {subIdx < 0 ? config.titleHighlight : (
+                      <>
+                        {config.titleHighlight.slice(0, subIdx)}
+                        <span className="underline decoration-demo-accent decoration-[0.05em] underline-offset-[0.14em]">{config.titleUnderline}</span>
+                        {config.titleHighlight.slice(subIdx + config.titleUnderline.length)}
+                      </>
+                    )}
+                  </span>
+                </em>
               </span>
             )}
           </h1>
 
           <p
-            className="mt-8 max-w-md font-demo-body text-base leading-relaxed text-white/85 md:text-lg"
-            style={entra('aparecer', 800)}
+            className="mt-8 max-w-md font-demo-body text-base leading-relaxed md:text-lg"
+            // Blanco con un toque de rosa y algo más apagado que el titular: segundo nivel de lectura
+            style={{ ...entra('aparecer', 800), color: 'color-mix(in srgb, color-mix(in srgb, var(--demo-accent) 22%, white) 85%, transparent)' }}
           >
             {config.description}
           </p>
@@ -79,7 +94,7 @@ export default function HeroFullbleedVivo({ config }) {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row" style={entra('aparecer', 1000)}>
             <a
               href={config.cta.href}
-              className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 font-demo-body text-sm font-semibold tracking-wide text-demo-text transition-opacity hover:opacity-90"
+              className="inline-flex items-center justify-center rounded-full bg-demo-primary px-7 py-3.5 font-demo-body text-sm font-semibold tracking-wide text-white transition-[filter] hover:brightness-90"
             >
               {config.cta.label}
             </a>

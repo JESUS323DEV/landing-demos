@@ -60,9 +60,10 @@ export default {
 
   hero: {
     layout: 'fullbleed-vivo',
-    title: 'Cada set empieza',
-    titleHighlight: 'con buen material.',
-    description: 'Pestañas, pegamentos, pinzas y cintas para profesionales. Escríbenos por WhatsApp y te lo enviamos.',
+    title: 'Insumos de pestañas',
+    titleHighlight: 'para lashistas',
+    titleUnderline: 'lashistas',
+    description: 'Pestañas, pegamentos, pinzas y mucho más. Envíos a toda España y Europa. Pide por WhatsApp.',
     // Fotos provisionales de stock: se cambian por las del cliente. Se turnan en este orden
     images: [
       { src: px(5128317, 1800, 1200), alt: 'Pinzas y cepillo de pestañas sobre una bandeja' },
@@ -76,7 +77,8 @@ export default {
   },
 
   // Secciones provisionales, solo para hacer scroll. Se sustituyen una a una por las reales
+  // Claro, negro y rosa suave: el reparto de fondos de la landing
   catalogo: { id: 'catalogo', title: 'Catálogo' },
-  envios:   { id: 'envios',   title: 'Envíos y pagos', dark: true },
-  contacto: { id: 'contacto', title: 'Contacto' },
+  envios:   { id: 'envios',   title: 'Envíos y pagos', tone: 'negro' },
+  contacto: { id: 'contacto', title: 'Contacto',       tone: 'rosa' },
 }
