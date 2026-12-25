@@ -4,8 +4,9 @@ import { getDemoBySlug } from '../demos'
 import { applyTheme, resetTheme } from '../lib/applyTheme'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import SelectorCantidad from '../components/SelectorCantidad'
-import { CarritoProvider, useCarrito, eur } from '../lib/carrito'
+import BotonAnadir from '../components/BotonAnadir'
+import ProductoModal from '../components/ProductoModal'
+import { CarritoProvider, eur } from '../lib/carrito'
 
 /* Página de catálogo de una demo con tienda (demo.tienda).
    Categorías como enlaces de texto, buscador y orden con una línea fina, y rejilla de productos.
@@ -25,33 +26,6 @@ const CAMPO =
 
 // Quita tildes y mayúsculas para que "pestanas" encuentre "Pestañas"
 const limpiar = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-
-// Botón de añadir de cada tarjeta: "Añadir" y, una vez añadido, el selector de cantidad
-function BotonAnadir({ producto }) {
-  const carrito = useCarrito()
-  const n = carrito.cantidad(producto.id)
-  if (n > 0) {
-    return (
-      <SelectorCantidad
-        ancho
-        valor={n}
-        nombre={producto.nombre}
-        onMenos={() => carrito.restar(producto.id)}
-        onMas={() => carrito.sumar(producto.id)}
-      />
-    )
-  }
-  return (
-    <button
-      type="button"
-      onClick={() => carrito.sumar(producto.id)}
-      aria-label={`Añadir ${producto.nombre} al carrito`}
-      className="h-11 w-full rounded-full border border-demo-text/30 font-demo-body text-sm font-semibold text-demo-text transition-colors hover:border-demo-text hover:bg-demo-text hover:text-demo-bg"
-    >
-      Añadir al carrito
-    </button>
-  )
-}
 
 export default function TiendaPage() {
   const { slug } = useParams()
@@ -87,6 +61,7 @@ function Tienda({ demo }) {
   const t = demo.tienda
   const [params, setParams] = useSearchParams()
   const [busqueda, setBusqueda] = useState('')
+  const [ver, setVer] = useState(null) // producto abierto en la ficha
   const cat = params.get('cat') ?? 'todo'
   const orden = params.get('orden') ?? 'destacados'
 
@@ -177,21 +152,23 @@ function Tienda({ demo }) {
             {productos.map(p => (
               <li key={p.id}>
                 <article className="group">
-                  <div className="aspect-[4/5] overflow-hidden bg-demo-surface">
-                    <img
-                      src={p.imagen}
-                      alt={p.alt}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                    />
-                  </div>
-                  <h2 className="mt-4 font-demo-heading text-[clamp(1.05rem,2.4vw,1.35rem)] leading-snug tracking-tight text-demo-text">{p.nombre}</h2>
-                  <p className="mt-2 font-demo-body text-base font-semibold text-demo-text">{eur(p.precio)}</p>
-                  {p.mayor && (
-                    <p className="mt-0.5 font-demo-body text-sm text-demo-muted">
-                      Desde {p.mayor.desde} uds. <span className="text-demo-primary">{eur(p.mayor.precio)}</span>
-                    </p>
-                  )}
+                  <button type="button" onClick={() => setVer(p)} aria-label={`Ver ${p.nombre}`} className="block w-full text-left">
+                    <div className="aspect-[4/5] overflow-hidden bg-demo-surface">
+                      <img
+                        src={p.imagen}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      />
+                    </div>
+                    <span className="mt-4 block font-demo-heading text-[clamp(1.05rem,2.4vw,1.35rem)] leading-snug tracking-tight text-demo-text">{p.nombre}</span>
+                    <span className="mt-2 block font-demo-body text-base font-semibold text-demo-text">{eur(p.precio)}</span>
+                    {p.mayor && (
+                      <span className="mt-0.5 block font-demo-body text-sm text-demo-muted">
+                        Desde {p.mayor.desde} uds. <span className="text-demo-primary">{eur(p.mayor.precio)}</span>
+                      </span>
+                    )}
+                  </button>
                   <div className="mt-4"><BotonAnadir producto={p} /></div>
                 </article>
               </li>
@@ -210,6 +187,8 @@ function Tienda({ demo }) {
           </div>
         )}
       </main>
+
+      {ver && <ProductoModal producto={ver} categorias={t.categorias} onCerrar={() => setVer(null)} />}
 
       <Footer demo={demo} enPortada={false} />
     </div>
