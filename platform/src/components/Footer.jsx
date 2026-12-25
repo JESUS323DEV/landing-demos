@@ -1,8 +1,10 @@
 import { SocialLinks } from './SocialIcons'
+import FooterEditorial from './FooterEditorial'
 
-export default function Footer({ demo }) {
+export default function Footer({ demo, enPortada = true }) {
   const f = demo.footer
   if (!f) return null
+  if (f.variant === 'editorial') return <FooterEditorial demo={demo} enPortada={enPortada} />
 
   const dark     = f.dark ?? false
   const textCol  = dark ? 'var(--demo-bg)'   : 'var(--demo-text)'

@@ -1,5 +1,5 @@
 import { useLayoutEffect } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, useLocation, Link } from 'react-router-dom'
 import { getDemoBySlug } from '../demos'
 import { applyTheme, resetTheme } from '../lib/applyTheme'
 import Navbar from '../components/Navbar'
@@ -21,6 +21,8 @@ import {
   PlaceholderSection,
   NosotrosSection,
   EnviosPagosSection,
+  FaqSection,
+  ContactoSection,
 } from '../sections'
 
 const SECTION_MAP = {
@@ -39,17 +41,22 @@ const SECTION_MAP = {
   envios:   EnviosPagosSection,
   // Secciones provisionales (solo para hacer scroll mientras se construye la landing de una demo)
   catalogo: PlaceholderSection,
-  contacto: PlaceholderSection,
+  faq:      FaqSection,
+  contacto: ContactoSection,
 }
 
 export default function DemoPage() {
   const { slug } = useParams()
   const demo = getDemoBySlug(slug)
+  const { state } = useLocation()
 
   // Cada demo se abre desde arriba, aunque vengas de una portada con scroll
   useLayoutEffect(() => {
-    window.scrollTo(0, 0)
-  }, [slug])
+    // Si llegas desde otra página (por ejemplo un texto legal) con una sección elegida, baja hasta ella
+    const destino = state?.ancla ? document.querySelector(state.ancla) : null
+    if (destino) destino.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [slug, state])
 
   useLayoutEffect(() => {
     if (!demo) return

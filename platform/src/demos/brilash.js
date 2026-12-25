@@ -1,4 +1,5 @@
 import logo from '../assets/brilash/logo.png'
+import { legal } from './brilashLegal'
 
 const px = (id, w, h) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}&h=${h}&fit=crop`
 
@@ -40,7 +41,7 @@ export default {
     { platform: 'instagram', href: 'https://instagram.com/insumosbrilash' },
     { platform: 'whatsapp',  href: WHATSAPP },
   ],
-  sections: ['hero', 'nosotros', 'catalogo', 'envios', 'contacto'],
+  sections: ['hero', 'nosotros', 'catalogo', 'envios', 'faq', 'contacto'],
   nav: {
     logo,
     initials: 'B',
@@ -53,10 +54,18 @@ export default {
       { label: 'Nosotros',        href: '#nosotros' },
       { label: 'Catálogo',        href: '#catalogo' },
       { label: 'Envíos y pagos',  href: '#envios' },
+      { label: 'Preguntas',       href: '#faq' },
       { label: 'Contacto',        href: '#contacto' },
     ],
     // Sin enlaces en móvil hasta que existan las secciones
     links: [],
+  },
+
+  legal,
+
+  footer: {
+    variant: 'editorial',
+    text: 'Importadores directos de insumos para pestañas. Barcelona, España.',
   },
 
   hero: {
@@ -103,7 +112,35 @@ export default {
     closing: '¿Eres lashista principiante? Aquí tienes todo lo que necesitas.',
   },
 
-  // Provisionales. Fondos que alternan: claro (quiénes somos), rosa suave (catálogo), negro (envíos) y claro (contacto)
+  // Provisional. Fondos que alternan: claro (quiénes somos), rosa suave (catálogo), negro (envíos) y claro (contacto)
   catalogo: { id: 'catalogo', title: 'Catálogo', tone: 'rosa' },
-  contacto: { id: 'contacto', title: 'Contacto' },
+
+  faq: {
+    id: 'faq',
+    title: 'Preguntas frecuentes',
+    items: [
+      { q: '¿Vendéis solo al por mayor?', a: 'No. Vendemos al por mayor y también al por menor, para que puedas empezar con lo que necesites.' },
+      { q: '¿Hacéis envíos fuera de España?', a: 'Sí. Enviamos a toda España y a Europa por Correos, y a domicilio en Barcelona.' },
+      { q: '¿Puedo pagar contra reembolso?', a: 'Sí. Con contrareembolso pagas en efectivo cuando recibes el pedido. También aceptamos tarjeta, PayPal, Bizum y efectivo.' },
+      { q: '¿Cuánto tarda en llegar mi pedido?', a: 'Depende del destino. Escríbenos con tu código postal y te decimos el plazo estimado.' },
+      { q: 'Soy principiante, ¿qué necesito para empezar?', a: 'Con unas buenas pinzas, pegamento y pestañas de prueba ya puedes practicar. Cuéntanos qué técnica quieres aprender y te recomendamos.' },
+    ],
+  },
+
+  contacto: {
+    id: 'contacto',
+    title: '¿Aún tienes dudas?',
+    text: 'Si no encuentras tu respuesta, escríbenos. Te respondemos por WhatsApp.',
+    links: [
+      { label: 'WhatsApp', href: WHATSAPP },
+      { label: 'Instagram', href: 'https://instagram.com/insumosbrilash' },
+    ],
+    form: {
+      whatsapp: WHATSAPP,
+      fields: { name: 'Tu nombre', message: 'Tu duda' },
+      button: 'Enviar por WhatsApp',
+      note: 'Se abrirá WhatsApp con tu mensaje ya escrito.',
+      sent: 'Listo, revisa WhatsApp y pulsa enviar.',
+    },
+  },
 }
