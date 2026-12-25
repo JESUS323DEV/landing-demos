@@ -27,13 +27,13 @@ export default function NosotrosSection({ config }) {
     <section id={config.id} className="bg-demo-bg py-28 md:py-40">
       <div className="mx-auto max-w-6xl px-5">
         {config.label && (
-          <p className="mb-10 font-demo-body text-base text-demo-muted md:mb-16">{config.label}</p>
+          <p className="mb-10 font-demo-body text-[clamp(1rem,0.8rem+0.8vw,1.125rem)] text-demo-muted md:mb-16 lg:text-base">{config.label}</p>
         )}
 
-        <div className="flex flex-col gap-8 md:gap-12">
+        <div className="flex flex-col gap-[clamp(2rem,1rem+3vw,3rem)] md:gap-12">
           {config.statements.map((s, i) => (
             <Reveal key={i} className={SANGRIA[i] ?? SANGRIA[3]}>
-              <p className="font-demo-heading text-[clamp(1.7rem,4.2vw,3.4rem)] leading-[1.08] tracking-tight text-demo-text">
+              <p className="font-demo-heading text-[clamp(1.7rem,0.6rem+5vw,3.1rem)] leading-[1.08] lg:text-[clamp(1.7rem,4.2vw,3.4rem)] tracking-tight text-demo-text">
                 <Statement text={s.text} underline={s.underline} />
               </p>
             </Reveal>
@@ -43,12 +43,12 @@ export default function NosotrosSection({ config }) {
         {(config.text || config.link) && (
           <Reveal delay={150} className="mt-16 max-w-md md:mt-24 md:ml-[50%]">
             {config.text && (
-              <p className="whitespace-pre-line font-demo-body text-base leading-relaxed text-demo-muted md:text-lg">{config.text}</p>
+              <p className="whitespace-pre-line font-demo-body text-[clamp(1rem,0.7rem+1.2vw,1.25rem)] leading-relaxed text-demo-muted lg:text-lg">{config.text}</p>
             )}
             {config.link && (
               <a
                 href={config.link.href}
-                className="mt-6 inline-block font-demo-body text-base font-semibold text-demo-primary underline underline-offset-4 transition-opacity hover:opacity-80"
+                className="mt-6 inline-block font-demo-body text-[clamp(1rem,0.7rem+1.2vw,1.25rem)] font-semibold lg:text-base text-demo-primary underline underline-offset-4 transition-opacity hover:opacity-80"
               >
                 {config.link.label}
               </a>

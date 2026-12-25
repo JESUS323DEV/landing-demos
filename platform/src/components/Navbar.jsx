@@ -41,7 +41,7 @@ export default function Navbar({ demo }) {
     if (!mobileMenu || !open) return
     document.body.style.overflow = 'hidden'
     const onKey = e => { if (e.key === 'Escape') setOpen(false) }
-    const mq = window.matchMedia('(min-width: 768px)')
+    const mq = window.matchMedia('(min-width: 1024px)')
     const onChange = () => { if (mq.matches) setOpen(false) }
     window.addEventListener('keydown', onKey)
     mq.addEventListener('change', onChange)
@@ -75,9 +75,9 @@ export default function Navbar({ demo }) {
     ? scrolled
       ? 'bg-demo-bg/95 backdrop-blur-md shadow-sm'
       : heroDark ? 'bg-demo-accent backdrop-blur-sm' : 'bg-transparent'
-    : 'bg-demo-bg/95 backdrop-blur-md border-b border-demo-primary/10' + (deskOverlay ? ' md:bg-transparent md:backdrop-blur-none md:border-transparent' : '')
+    : 'bg-demo-bg/95 backdrop-blur-md border-b border-demo-primary/10' + (deskOverlay ? (mobileMenu ? ' lg:bg-transparent lg:backdrop-blur-none lg:border-transparent' : ' md:bg-transparent md:backdrop-blur-none md:border-transparent') : '')
 
-  const textColor  = (overlayActive ? 'text-white'    : 'text-demo-text') + (deskOverlay ? ' md:text-white' : '')
+  const textColor  = (overlayActive ? 'text-white'    : 'text-demo-text') + (deskOverlay ? (mobileMenu ? ' lg:text-white' : ' md:text-white') : '')
   const mutedColor = overlayActive ? 'text-white/70' : 'text-demo-muted'
   const hamBg      = overlayActive ? 'bg-white'      : 'bg-demo-text'
 
@@ -114,7 +114,7 @@ export default function Navbar({ demo }) {
         </div>
 
         {/* Desktop links */}
-        <ul className={`hidden md:flex items-center gap-8${desktopOpt ? ' md:absolute md:left-1/2 md:-translate-x-1/2' : ''}`}>
+        <ul className={`hidden ${mobileMenu ? 'lg:flex' : 'md:flex'} items-center gap-8${desktopOpt ? (mobileMenu ? ' lg:absolute lg:left-1/2 lg:-translate-x-1/2' : ' md:absolute md:left-1/2 md:-translate-x-1/2') : ''}`}>
           {desktopLinks.map(link => (
             <li key={link.href}>
               <a href={link.href} className={`text-sm font-demo-body tracking-wide transition-colors ${linkClass(link.href)}`}>
@@ -125,7 +125,7 @@ export default function Navbar({ demo }) {
         </ul>
 
         {/* Desktop: redes sociales + carrito (nav.cart) + CTA */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className={`hidden ${mobileMenu ? 'lg:flex' : 'md:flex'} items-center gap-3`}>
           <SocialLinks social={demo.social} size="sm" light={overlayActive || deskOverlay} color={demo.nav?.socialColor} />
           {demo.nav?.cart && (
             <>
@@ -156,7 +156,7 @@ export default function Navbar({ demo }) {
         </div>
 
         {/* Móvil: las redes sociales y, a su derecha, el botón del menú */}
-        <div className="md:hidden flex flex-shrink-0 items-center gap-1">
+        <div className={`${mobileMenu ? 'lg:hidden' : 'md:hidden'} flex flex-shrink-0 items-center gap-1`}>
           {!mobileMenu && <SocialLinks social={demo.social?.filter(s => ['instagram', 'tiktok', 'facebook'].includes(s.platform))} size="sm" muted={!overlayActive} light={overlayActive} color={demo.nav?.socialColor} />}
           <button onClick={() => setOpen(o => !o)} className="p-2 flex flex-col gap-1.5" aria-label="Menu" aria-expanded={open}>
             <span className={`block h-0.5 w-6 transition-transform duration-200 ${hamBg} ${open ? 'translate-y-2 rotate-45' : ''}`} />
@@ -170,7 +170,7 @@ export default function Navbar({ demo }) {
       {mobileMenu && (
         <div
           aria-hidden={!open}
-          className={`md:hidden fixed inset-x-0 top-16 z-40 flex h-[calc(100svh-4rem)] flex-col overflow-y-auto bg-demo-bg transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none ${open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'}`}
+          className={`lg:hidden fixed inset-x-0 top-16 z-40 flex h-[calc(100svh-4rem)] flex-col overflow-y-auto bg-demo-bg transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none ${open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'}`}
         >
           <ul className="px-6 pt-4">
             {desktopLinks.map((link, i) => {
@@ -245,7 +245,7 @@ export default function Navbar({ demo }) {
         type="button"
         aria-label="Carrito"
         tabIndex={pastHero && !open ? 0 : -1}
-        className={`md:hidden fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-full bg-demo-text text-white shadow-[0_10px_28px_-8px_rgba(0,0,0,0.45)] transition-[opacity,transform] duration-500 ease-out active:scale-95 motion-reduce:transition-none ${pastHero && !open ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}
+        className={`${mobileMenu ? 'lg:hidden' : 'md:hidden'} fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-full bg-demo-text text-white shadow-[0_10px_28px_-8px_rgba(0,0,0,0.45)] transition-[opacity,transform] duration-500 ease-out active:scale-95 motion-reduce:transition-none ${pastHero && !open ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}
       >
         <IconoCarrito className="h-6 w-6" />
         {cartCount > 0 && (
