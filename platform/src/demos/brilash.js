@@ -79,7 +79,7 @@ export default {
     title: 'Insumos de pestañas',
     titleHighlight: 'para lashistas',
     titleUnderline: 'lashistas',
-    description: 'Pestañas, pegamentos, pinzas y mucho más. Envíos a toda España y Europa. Pide por WhatsApp.',
+    description: 'Pestañas, pegamentos, pinzas y mucho más. Envíos a toda España y Europa.',
     // Fotos provisionales de stock: se cambian por las del cliente. Se turnan en este orden
     images: [
       { src: px(5128317, 1800, 1200), alt: 'Pinzas y cepillo de pestañas sobre una bandeja' },
@@ -87,9 +87,8 @@ export default {
       { src: px(5128261, 1800, 1200), alt: 'Cajas de pestañas apiladas con su curvatura y grosor' },
       { src: px(5128089, 1800, 1200), alt: 'Tres pinzas curvas sobre mármol' },
     ],
-    cta: { label: 'Pedir por WhatsApp', href: WHATSAPP },
-    // #catalogo se activará cuando exista esa sección
-    ctaSecondary: { label: 'Ver catálogo', href: '#catalogo' },
+    cta: { label: 'Ver catálogo', href: '#catalogo' },
+    ctaSecondary: { label: 'Contacto', href: '#contacto' },
   },
 
   // Secciones provisionales, solo para hacer scroll. Se sustituyen una a una por las reales
@@ -102,7 +101,7 @@ export default {
       { text: 'Seguimos creciendo y aprendiendo, con atención personalizada y envíos a diferentes destinos.', underline: 'aprendiendo' },
     ],
     text: 'Acompañamos a quienes empiezan y a quienes ya viven de ello.\nDesde Barcelona, queremos llegar cada vez más lejos.',
-    link: { label: 'Escríbenos por WhatsApp', href: WHATSAPP },
+    link: { label: 'Ver catálogo', href: '#catalogo' },
   },
 
   // Envíos y pagos: un párrafo editorial sobre fondo negro. Las palabras entre *asteriscos* van en cursiva. Textos de demo, editables

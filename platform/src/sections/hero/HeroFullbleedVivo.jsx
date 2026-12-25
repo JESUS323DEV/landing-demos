@@ -33,6 +33,21 @@ export default function HeroFullbleedVivo({ config }) {
 
   const entra = (nombre, ms, extra = '') => (reduced ? undefined : { animation: `${nombre} 1s cubic-bezier(0.2, 0.7, 0.2, 1) ${ms}ms both${extra}` })
 
+  // Botones: los de config.cta y config.ctaSecondary valen para escritorio. Con config.mobile { cta, ctaSecondary }
+  // el móvil (por debajo de lg) tiene los suyos
+  const BASE = { escritorio: 'hidden lg:inline-flex', movil: 'inline-flex lg:hidden', todos: 'inline-flex' }
+  const botones = []
+  const poner = (cfg, principal, donde) => cfg && botones.push({ ...cfg, principal, visible: BASE[donde] })
+  if (config.mobile) {
+    poner(config.cta, true, 'escritorio')
+    poner(config.ctaSecondary, false, 'escritorio')
+    poner(config.mobile.cta, true, 'movil')
+    poner(config.mobile.ctaSecondary, false, 'movil')
+  } else {
+    poner(config.cta, true, 'todos')
+    poner(config.ctaSecondary, false, 'todos')
+  }
+
   return (
     <section id="hero" className="relative flex min-h-[100svh] overflow-hidden bg-demo-text">
       {images.map((img, i) => {
@@ -92,20 +107,19 @@ export default function HeroFullbleedVivo({ config }) {
           </p>
 
           <div className="mt-[clamp(2rem,1.4rem+1.6vw,2.75rem)] flex flex-col gap-3 min-[560px]:flex-row lg:mt-8" style={entra('aparecer', 1000)}>
-            <a
-              href={config.cta.href}
-              className="inline-flex items-center justify-center rounded-full bg-demo-primary px-[clamp(1.75rem,1rem+2vw,2.5rem)] py-[clamp(0.875rem,0.1rem+4vw,1.3rem)] font-demo-body text-[clamp(0.875rem,0.2rem+2.6vw,1.125rem)] font-semibold tracking-wide lg:px-7 lg:py-3.5 lg:text-sm text-white transition-[filter] hover:brightness-90"
-            >
-              {config.cta.label}
-            </a>
-            {config.ctaSecondary && (
+            {botones.map((b, i) => (
               <a
-                href={config.ctaSecondary.href}
-                className="inline-flex items-center justify-center rounded-full border border-white/70 px-[clamp(1.75rem,1rem+2vw,2.5rem)] py-[clamp(0.875rem,0.1rem+4vw,1.3rem)] font-demo-body text-[clamp(0.875rem,0.2rem+2.6vw,1.125rem)] font-semibold tracking-wide lg:px-7 lg:py-3.5 lg:text-sm text-white transition-colors hover:bg-white/10"
+                key={i}
+                href={b.href}
+                className={`${b.visible} items-center justify-center rounded-full px-[clamp(1.75rem,1rem+2vw,2.5rem)] py-[clamp(0.875rem,0.1rem+4vw,1.3rem)] font-demo-body text-[clamp(0.875rem,0.2rem+2.6vw,1.125rem)] font-semibold tracking-wide text-white lg:px-7 lg:py-3.5 lg:text-sm ${
+                  b.principal
+                    ? 'bg-demo-primary transition-[filter] hover:brightness-90'
+                    : 'border border-white/70 transition-colors hover:bg-white/10'
+                }`}
               >
-                {config.ctaSecondary.label}
+                {b.label}
               </a>
-            )}
+            ))}
           </div>
         </div>
       </div>
