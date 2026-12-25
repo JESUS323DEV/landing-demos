@@ -92,11 +92,10 @@ export default {
     id: 'nosotros',
     label: 'Quiénes somos',
     statements: [
-      { text: 'Importamos directo.', underline: 'directo' },
-      { text: 'Vendemos al por mayor y al por menor.', underline: 'por mayor' },
-      { text: 'Enviamos a toda España y Europa.', underline: 'Europa' },
+      { text: 'Somos Insumos Brilash, un emprendimiento que ofrece materiales para profesionales de las extensiones de pestañas.', underline: 'Insumos Brilash' },
+      { text: 'Seguimos creciendo y aprendiendo, con atención personalizada y envíos a diferentes destinos.', underline: 'aprendiendo' },
     ],
-    text: 'Traemos pestañas, pegamentos y pinzas directamente de origen, sin intermediarios, para que quien trabaja con ellos pague un precio justo. Estamos en Barcelona y atendemos por WhatsApp.',
+    text: 'Acompañamos a quienes empiezan y a quienes ya viven de ello.\nDesde Barcelona, queremos llegar cada vez más lejos.',
     link: { label: 'Escríbenos por WhatsApp', href: WHATSAPP },
   },
 

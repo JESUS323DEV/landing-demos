@@ -33,7 +33,7 @@ export default function NosotrosSection({ config }) {
         <div className="flex flex-col gap-8 md:gap-12">
           {config.statements.map((s, i) => (
             <Reveal key={i} className={SANGRIA[i] ?? SANGRIA[3]}>
-              <p className="font-demo-heading text-[clamp(2rem,5.6vw,4.6rem)] leading-[1.08] tracking-tight text-demo-text">
+              <p className="font-demo-heading text-[clamp(1.7rem,4.2vw,3.4rem)] leading-[1.08] tracking-tight text-demo-text">
                 <Statement text={s.text} underline={s.underline} />
               </p>
             </Reveal>
@@ -43,7 +43,7 @@ export default function NosotrosSection({ config }) {
         {(config.text || config.link) && (
           <Reveal delay={150} className="mt-16 max-w-md md:mt-24 md:ml-[50%]">
             {config.text && (
-              <p className="font-demo-body text-base leading-relaxed text-demo-muted md:text-lg">{config.text}</p>
+              <p className="whitespace-pre-line font-demo-body text-base leading-relaxed text-demo-muted md:text-lg">{config.text}</p>
             )}
             {config.link && (
               <a
