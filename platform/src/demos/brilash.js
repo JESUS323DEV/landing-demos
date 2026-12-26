@@ -7,6 +7,12 @@ const px = (id, w, h) => `https://images.pexels.com/photos/${id}/pexels-photo-${
 const WHATSAPP = 'https://wa.me/34666271939'
 const TIENDA = '/demo/brilash/tienda'
 
+const REDES = [
+  { platform: 'instagram', href: 'https://instagram.com/insumosbrilash' },
+  { platform: 'tiktok',    href: 'https://tiktok.com/@insumosbrilash' },
+  { platform: 'facebook',  href: 'https://facebook.com/insumosbrilash' },
+]
+
 /* Demo privada de Insumos Brilash (insumos para profesionales de las pestañas).
    Se abre en /demo/brilash y no sale en el escaparate (ver demos/index.js).
    De momento solo tiene la portada, con la de pantalla completa de Laca como base. El resto de secciones se irán añadiendo una a una.
@@ -39,11 +45,7 @@ export default {
       },
     },
   },
-  social: [
-    { platform: 'instagram', href: 'https://instagram.com/insumosbrilash' },
-    { platform: 'tiktok',    href: 'https://tiktok.com/@insumosbrilash' },
-    { platform: 'facebook',  href: 'https://facebook.com/insumosbrilash' },
-  ],
+  social: REDES,
   sections: ['hero', 'catalogo', 'nosotros', 'envios', 'faq', 'contacto'],
   nav: {
     logo,
@@ -147,15 +149,15 @@ export default {
 
   contacto: {
     id: 'contacto',
-    title: '¿Aún tienes dudas?',
-    text: 'Si no encuentras tu respuesta, escríbenos. Te respondemos por WhatsApp.',
-    links: [
-      { label: 'WhatsApp', href: WHATSAPP },
-      { label: 'Instagram', href: 'https://instagram.com/insumosbrilash' },
-    ],
+    title: '¿Necesitas ayuda con tu pedido?',
+    text: 'Te asesoramos con los productos y con las cantidades al por mayor. Escríbenos.',
+    socialText: 'Puedes contactarnos por redes',
+    social: REDES,
     form: {
       whatsapp: WHATSAPP,
-      fields: { name: 'Tu nombre', message: 'Tu duda' },
+      title: 'O por WhatsApp',
+      fields: { name: 'Tu nombre', message: 'Tu mensaje',
+        messagePlaceholder: 'Ej.: Quiero hacer un pedido al por mayor de pestañas curva C.' },
       button: 'Enviar por WhatsApp',
       note: 'Se abrirá WhatsApp con tu mensaje ya escrito.',
       sent: 'Listo, revisa WhatsApp y pulsa enviar.',

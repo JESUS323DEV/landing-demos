@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import Reveal from '../components/Reveal'
+import { SocialLinks } from '../components/SocialIcons'
 
 /* ── Contacto para dudas: texto a la izquierda y formulario pequeño a la derecha ──
    Va justo debajo de las preguntas frecuentes, separado por una línea fina. El formulario no usa servidor:
-   al enviar abre WhatsApp con el mensaje ya escrito. Campos con solo una línea fina debajo, sin cajas.
-   config: id, title, text, links[{ label, href }], form { whatsapp, fields{ name, message }, button, note, sent }
+   al enviar abre WhatsApp con el mensaje ya escrito. Campos con caja completa y la etiqueta fija encima.
+   config: id, title, text, socialText (opcional, encima de los iconos), social[{ platform, href }] (iconos con colores originales), form { whatsapp, title (opcional, subtítulo encima del formulario), fields{ name, message, messagePlaceholder (opcional) }, button, note, sent }
    form.whatsapp: enlace base de WhatsApp (https://wa.me/número) */
 
 const CAMPO =
-  'w-full border-0 border-b border-demo-text/25 bg-transparent px-0 pb-3 pt-1 font-demo-body text-base text-demo-text ' +
+  'w-full rounded-[2px] border border-demo-text/25 bg-white/60 px-3 py-2.5 font-demo-body text-base text-demo-text ' +
   'placeholder:text-demo-muted/60 transition-colors focus:border-demo-primary focus:outline-none focus:ring-0'
 
 function Formulario({ f }) {
@@ -24,9 +25,10 @@ function Formulario({ f }) {
   }
 
   return (
-    <form onSubmit={enviar} className="flex max-w-md flex-col gap-9 md:ml-auto md:w-full">
+    <form onSubmit={enviar} className="flex max-w-md flex-col gap-6 md:ml-auto md:w-full">
+      {f.title && <p className="font-demo-body text-base text-demo-muted">{f.title}</p>}
       <label className="block">
-        <span className="font-demo-body text-sm text-demo-muted">{f.fields.name}</span>
+        <span className="mb-1.5 block font-demo-body text-sm text-demo-muted">{f.fields.name}</span>
         <input
           type="text"
           required
@@ -37,10 +39,11 @@ function Formulario({ f }) {
         />
       </label>
       <label className="block">
-        <span className="font-demo-body text-sm text-demo-muted">{f.fields.message}</span>
+        <span className="mb-1.5 block font-demo-body text-sm text-demo-muted">{f.fields.message}</span>
         <textarea
           required
           rows={4}
+          placeholder={f.fields.messagePlaceholder}
           value={mensaje}
           onChange={(e) => setMensaje(e.target.value)}
           className={`${CAMPO} resize-none`}
@@ -73,19 +76,10 @@ export default function ContactoSection({ config }) {
             {config.text && (
               <p className="mt-8 max-w-md font-demo-body text-base leading-relaxed text-demo-muted md:text-lg">{config.text}</p>
             )}
-            {config.links?.length > 0 && (
-              <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2">
-                {config.links.map((l) => (
-                  <a
-                    key={l.href}
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-demo-body text-base font-semibold text-demo-primary underline underline-offset-4 transition-opacity hover:opacity-80"
-                  >
-                    {l.label}
-                  </a>
-                ))}
+            {config.social?.length > 0 && (
+              <div className="mt-8">
+                {config.socialText && <p className="mb-3 font-demo-body text-base text-demo-muted">{config.socialText}</p>}
+                <SocialLinks social={config.social} size="md" color />
               </div>
             )}
           </Reveal>
