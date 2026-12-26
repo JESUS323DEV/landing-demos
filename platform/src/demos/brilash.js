@@ -55,6 +55,8 @@ export default {
     socialColor: true,
     // Menú móvil propio: enlaces grandes con animación y las redes dentro
     mobileMenu: true,
+    // En móvil: botón flotante de WhatsApp que abre el contacto en un modal (la sección Contacto se oculta ahí)
+    contactoModal: true,
     // Carrito a la derecha de las redes en escritorio. Aún sin función; count es el número de productos
     cart: { count: 0 },
     // Barra de escritorio transparente sobre la foto, con enlaces centrados. En móvil la barra no cambia
@@ -154,6 +156,7 @@ export default {
 
   contacto: {
     id: 'contacto',
+    modalMovil: true,
     title: '¿Necesitas ayuda con tu pedido?',
     text: 'Te asesoramos con los productos y con las cantidades al por mayor. Escríbenos.',
     socialText: 'Puedes contactarnos por redes',

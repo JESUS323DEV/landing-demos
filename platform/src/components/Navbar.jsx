@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCarrito } from '../lib/carrito'
-import { SocialLinks } from './SocialIcons'
+import { SocialLinks, SocialIcon } from './SocialIcons'
+import ContactoModal from './ContactoModal'
 
 function IconoCarrito({ className }) {
   return (
@@ -19,6 +20,8 @@ function IconoCarrito({ className }) {
 export default function Navbar({ demo, enPortada = true, activo }) {
   const [scrolledRaw, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [contactoAbierto, setContactoAbierto] = useState(false)
+  const [quieto, setQuieto] = useState(false) // sin scroll desde hace un rato: el botón de WhatsApp se atenúa
   const [pastHeroRaw, setPastHero] = useState(false)
   const scrolled = scrolledRaw || !enPortada
   const pastHero = pastHeroRaw || !enPortada
@@ -49,6 +52,41 @@ export default function Navbar({ demo, enPortada = true, activo }) {
   // nav.mobileMenu: menú móvil propio (pantalla completa con los enlaces de desktopLinks y las redes dentro).
   // Sin esta opción, el menú móvil de siempre
   const mobileMenu = demo.nav?.mobileMenu ?? false
+  // nav.contactoModal: en móvil (por debajo de lg) los enlaces a #contacto abren el modal de contacto, y hay un botón flotante de WhatsApp
+  const contactoModal = (demo.nav?.contactoModal ?? false) && !!demo.contacto
+  const cerrarContacto = useCallback(() => setContactoAbierto(false), [])
+
+  useEffect(() => {
+    if (!contactoModal) return
+    let t
+    const reposo = () => {
+      setQuieto(false)
+      clearTimeout(t)
+      t = setTimeout(() => setQuieto(true), 1800)
+    }
+    reposo()
+    window.addEventListener('scroll', reposo, { passive: true })
+    return () => {
+      clearTimeout(t)
+      window.removeEventListener('scroll', reposo)
+    }
+  }, [contactoModal])
+
+  useEffect(() => {
+    if (!contactoModal) return
+    const destinos = ['#contacto', `${portada}#contacto`]
+    const onClick = e => {
+      const a = e.target.closest?.('a')
+      if (!a || !destinos.includes(a.getAttribute('href')) || window.innerWidth >= 1024) return
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+      e.preventDefault()
+      e.stopPropagation()
+      setOpen(false)
+      setContactoAbierto(true)
+    }
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  }, [contactoModal, portada])
 
   useEffect(() => {
     const onScroll = () => {
@@ -283,6 +321,22 @@ export default function Navbar({ demo, enPortada = true, activo }) {
           </span>
         )}
       </button>
+    )}
+
+    {/* Botón flotante de WhatsApp (nav.contactoModal), solo en móvil: va encima del carrito, aparece a la vez y abre el modal de contacto */}
+    {contactoModal && (
+      <>
+        <button
+          type="button"
+          onClick={() => setContactoAbierto(true)}
+          aria-label="Contactar por WhatsApp"
+          tabIndex={pastHero && !open ? 0 : -1}
+          className={`${mobileMenu ? 'lg:hidden' : 'md:hidden'} fixed right-5 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.25rem+0.75rem)] z-30 flex h-[2.75rem] w-[2.75rem] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-8px_rgba(0,0,0,0.45)] transition-[opacity,transform] duration-500 ease-out active:scale-95 motion-reduce:transition-none ${pastHero && !open ? `translate-y-0 ${quieto ? 'opacity-50' : 'opacity-100'}` : 'pointer-events-none translate-y-4 opacity-0'}`}
+        >
+          <SocialIcon platform="whatsapp" className="h-6 w-6" />
+        </button>
+        <ContactoModal demo={demo} abierto={contactoAbierto} onCerrar={cerrarContacto} />
+      </>
     )}
     </>
   )

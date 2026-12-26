@@ -91,6 +91,9 @@ function Tienda({ demo }) {
       <Navbar demo={demo} enPortada={false} activo="#catalogo" />
 
       <main className="mx-auto max-w-7xl px-5 pb-28 pt-28 md:pb-40 md:pt-36">
+        <Link to={`/demo/${demo.slug}`} className="mb-6 inline-flex items-center gap-2 font-demo-body text-base text-demo-muted transition-colors hover:text-demo-text lg:hidden">
+          <span aria-hidden="true">←</span> Volver
+        </Link>
         <h1 className="font-demo-heading text-[clamp(2.4rem,6vw,4.8rem)] leading-[1.05] tracking-tight text-demo-text">{t.title}</h1>
         {t.intro && (
           <p className="mt-6 max-w-xl font-demo-body text-[clamp(1rem,0.7rem+1.2vw,1.25rem)] leading-relaxed text-demo-muted lg:text-lg">{t.intro}</p>
