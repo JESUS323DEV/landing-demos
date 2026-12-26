@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { eur } from '../lib/carrito'
 
-/* Modal para enviar el pedido, en dos pasos.
-   Paso 1: confirmar que se quiere enviar (Confirmar / Volver).
+/* Modal para enviar el pedido. Se abre directamente en el resumen.
    Paso 2: resumen completo con precios y botón "Enviar por WhatsApp", que abre WhatsApp con el pedido ya escrito.
    Al enviar se vacía el carrito y pasa al paso 3, con un enlace por si WhatsApp no llegó a abrirse.
    Necesita demo.tienda.whatsapp (enlace base https://wa.me/número). */
@@ -29,7 +28,6 @@ export default function PedidoModal({ c, paso, setPaso }) {
 
   if (!paso) return null
 
-  const unidades = c.count === 1 ? '1 producto' : `${c.count} productos`
   const enviar = () => {
     const enlace = `${c.demo.tienda.whatsapp}?text=${encodeURIComponent(mensaje(c))}`
     window.open(enlace, '_blank', 'noopener')
@@ -44,7 +42,8 @@ export default function PedidoModal({ c, paso, setPaso }) {
   }
 
   const principal = 'w-full rounded-full bg-demo-primary px-8 py-4 font-demo-body text-base font-semibold text-white transition-[filter] hover:brightness-90'
-  const secundario = 'w-full rounded-full border border-demo-text/30 px-8 py-3.5 font-demo-body text-base font-semibold text-demo-text transition-colors hover:border-demo-text hover:bg-demo-text hover:text-demo-bg'
+
+  const fila = 'rounded-full border border-demo-text/30 px-3 py-3 font-demo-body text-base font-semibold text-demo-text transition-colors hover:border-demo-text hover:bg-demo-text hover:text-demo-bg'
 
   return (
     <div className="absolute inset-0 z-10 flex items-end justify-center sm:items-center sm:p-6">
@@ -53,21 +52,10 @@ export default function PedidoModal({ c, paso, setPaso }) {
         key={paso}
         role="dialog"
         aria-modal="true"
-        aria-label={paso === 1 ? 'Confirmar pedido' : paso === 2 ? 'Resumen del pedido' : 'Pedido enviado'}
+        aria-label={paso === 2 ? 'Resumen del pedido' : 'Pedido enviado'}
         className="relative flex max-h-[90svh] w-full flex-col rounded-t-[1.25rem] bg-demo-bg p-6 shadow-2xl animate-[aparecer_350ms_ease-out_both] motion-reduce:animate-none sm:max-w-md sm:rounded-[1.25rem] sm:p-8"
       >
-        {paso === 1 ? (
-          <>
-            <h2 className="font-demo-heading text-[1.75rem] leading-tight tracking-tight text-demo-text">¿Confirmas tu pedido?</h2>
-            <p className="mt-4 font-demo-body text-base leading-relaxed text-demo-muted">
-              Tienes {unidades} en el carrito por un total de <span className="font-semibold text-demo-text">{eur(c.subtotal)}</span>. Si lo confirmas, verás el resumen completo antes de enviarlo.
-            </p>
-            <div className="mt-8 flex flex-col gap-3">
-              <button ref={primero} type="button" onClick={() => setPaso(2)} className={principal}>Confirmar</button>
-              <button type="button" onClick={() => setPaso(0)} className={secundario}>Volver</button>
-            </div>
-          </>
-        ) : paso === 3 ? (
+        {paso === 3 ? (
           <>
             <h2 className="font-demo-heading text-[1.75rem] leading-tight tracking-tight text-demo-text">Ya casi está</h2>
             <p className="mt-4 font-demo-body text-base leading-relaxed text-demo-muted">
@@ -108,9 +96,9 @@ export default function PedidoModal({ c, paso, setPaso }) {
             <p className="mt-3 font-demo-body text-sm leading-relaxed text-demo-muted">
               Se abrirá WhatsApp con tu pedido ya escrito y el carrito se vaciará.
             </p>
-            <div className="mt-6 flex flex-col gap-3">
-              <button ref={primero} type="button" onClick={enviar} className={principal}>Enviar por WhatsApp</button>
-              <button type="button" onClick={() => setPaso(0)} className={secundario}>Volver al carrito</button>
+            <div className="mt-6 grid grid-cols-[1fr_1.7fr] gap-3">
+              <button type="button" onClick={() => setPaso(0)} className={fila}>Volver</button>
+              <button ref={primero} type="button" onClick={enviar} className={`${fila} border-transparent bg-demo-primary text-white hover:border-transparent hover:bg-demo-primary hover:text-white hover:brightness-90`}>Enviar por WhatsApp</button>
             </div>
           </>
         )}

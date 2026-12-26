@@ -1,6 +1,6 @@
-/* Selector de cantidad: − 1 +. Con "ancho" ocupa todo el ancho disponible */
-export default function SelectorCantidad({ valor, onMenos, onMas, ancho = false, nombre = '', sinMas = false }) {
-  const boton = 'flex h-11 w-11 shrink-0 items-center justify-center font-demo-body text-xl leading-none text-demo-text transition-colors hover:text-demo-primary'
+/* Selector de cantidad: − 1 +. Con "ancho" ocupa todo el ancho disponible. Con "compacto" es más bajo (lista del carrito) */
+export default function SelectorCantidad({ valor, onMenos, onMas, ancho = false, nombre = '', sinMas = false, compacto = false }) {
+  const boton = `flex ${compacto ? 'h-9 w-9' : 'h-11 w-11'} shrink-0 items-center justify-center font-demo-body text-xl leading-none text-demo-text transition-colors hover:text-demo-primary`
   return (
     <div className={`${ancho ? 'flex w-full' : 'inline-flex'} items-center justify-between rounded-full border border-demo-text/30`}>
       <button type="button" onClick={onMenos} aria-label={`Quitar una unidad${nombre ? ` de ${nombre}` : ''}`} className={boton}>−</button>

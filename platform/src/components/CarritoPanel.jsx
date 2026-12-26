@@ -4,12 +4,15 @@ import { useCarrito, eur } from '../lib/carrito'
 import SelectorCantidad from './SelectorCantidad'
 import PedidoModal from './PedidoModal'
 
-/* Panel del carrito: entra por la derecha en escritorio (lg) y sube desde abajo en móvil.
+/* Panel del carrito: entra por la derecha en escritorio (lg) y en móvil sube desde abajo ocupando toda la pantalla.
    Lista de productos con cantidad, subtotal y aviso del precio al por mayor.
-   "Enviar pedido" abre un modal de dos pasos (confirmar y resumen) que acaba abriendo WhatsApp con el pedido escrito. */
+   "Enviar pedido" abre el resumen del pedido, que acaba abriendo WhatsApp con el pedido escrito. */
 
 const SECUNDARIO =
   'w-full rounded-full border border-demo-text/30 px-4 py-3.5 font-demo-body text-base font-semibold text-demo-text transition-colors hover:border-demo-text hover:bg-demo-text hover:text-demo-bg'
+
+const FILA_SECUNDARIO =
+  'rounded-full border border-demo-text/30 px-4 py-3 font-demo-body text-base font-semibold text-demo-text transition-colors hover:border-demo-text hover:bg-demo-text hover:text-demo-bg'
 
 const fechaCorta = iso => new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })
 
@@ -64,7 +67,7 @@ export default function CarritoPanel() {
         role="dialog"
         aria-modal="true"
         aria-label="Carrito"
-        className={`absolute inset-x-0 bottom-0 flex max-h-[88svh] flex-col rounded-t-[1.25rem] bg-demo-bg shadow-2xl transition-[transform,visibility] duration-500 ease-out motion-reduce:transition-none lg:inset-y-0 lg:left-auto lg:right-0 lg:max-h-none lg:w-[27rem] lg:rounded-none ${
+        className={`absolute inset-0 flex flex-col bg-demo-bg shadow-2xl transition-[transform,visibility] duration-500 ease-out motion-reduce:transition-none lg:left-auto lg:right-0 lg:w-[27rem] ${
           abierto ? 'visible translate-y-0 lg:translate-x-0' : 'invisible translate-y-full lg:translate-x-full lg:translate-y-0'
         }`}
       >
@@ -111,6 +114,7 @@ export default function CarritoPanel() {
                     <div className="mt-auto flex items-center justify-between gap-3 pt-3">
                       <SelectorCantidad
                         valor={l.cantidad}
+                        compacto
                         nombre={l.producto.nombre}
                         sinMas={l.producto.stock != null && l.cantidad >= l.producto.stock}
                         onMenos={() => c.restar(l.producto.id)}
@@ -136,15 +140,8 @@ export default function CarritoPanel() {
                 <span className="font-demo-body text-base text-demo-muted">Subtotal</span>
                 <span className="font-demo-heading text-2xl tracking-tight text-demo-text">{eur(c.subtotal)}</span>
               </div>
-              <button
-                type="button"
-                onClick={() => setPaso(1)}
-                className="mt-5 w-full rounded-full bg-demo-primary px-8 py-4 font-demo-body text-base font-semibold text-white transition-[filter] hover:brightness-90"
-              >
-                Enviar pedido
-              </button>
               {accion ? (
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-demo-body text-base">
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-demo-body text-base">
                   <span className="text-demo-muted">{accion === 'vaciar' ? '¿Vaciar el carrito?' : '¿Cambiar el carrito por el último pedido?'}</span>
                   <button
                     type="button"
@@ -158,14 +155,27 @@ export default function CarritoPanel() {
                   </button>
                 </div>
               ) : (
-                <div className={`mt-4 grid gap-3 ${c.ultimoPedido ? 'grid-cols-2' : ''}`}>
-                  <button type="button" onClick={() => setAccion('vaciar')} className={SECUNDARIO}>Vaciar carrito</button>
+                <>
+                  <div className="mt-5 grid grid-cols-2 gap-3">
+                    <button type="button" onClick={() => setAccion('vaciar')} className={FILA_SECUNDARIO}>Vaciar</button>
+                    <button
+                      type="button"
+                      onClick={() => setPaso(2)}
+                      className="rounded-full bg-demo-primary px-4 py-3 font-demo-body text-base font-semibold text-white transition-[filter] hover:brightness-90"
+                    >
+                      Enviar pedido
+                    </button>
+                  </div>
                   {c.ultimoPedido && (
-                    <button type="button" onClick={() => setAccion('repetir')} aria-label="Repetir el último pedido" className={SECUNDARIO}>
-                      Repetir último
+                    <button
+                      type="button"
+                      onClick={() => setAccion('repetir')}
+                      className="mt-4 block w-full text-center font-demo-body text-base text-demo-muted underline underline-offset-4 transition-colors hover:text-demo-text"
+                    >
+                      Repetir último pedido
                     </button>
                   )}
-                </div>
+                </>
               )}
             </footer>
           </>
