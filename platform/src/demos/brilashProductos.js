@@ -1,4 +1,5 @@
 /* Productos de ejemplo de la tienda de Brilash. Datos inventados: se sustituirán por los reales del cliente.
+   stock: unidades disponibles (null = sin límite). visible: false oculta el producto.
    detalle: párrafos de la ficha del producto (si falta, se usa descripcion).
    precio: al por menor. mayor: { desde, precio } es el precio unitario a partir de esa cantidad.
    Las fotos son de stock (Pexels), una distinta por producto y de la misma familia, sin ser exactas: se cambiarán por las reales. */
@@ -43,3 +44,7 @@ export const tienda = {
     p(16, 'accesorios', 'Cepillos desechables, 100 uds',  4.9, { desde: 10, precio: 3.7 }, 'Para peinar las pestañas antes y después del set.', 5128317, ['Cepillos desechables para peinar las pestañas antes y después del set y retirar restos.', 'Caja de 100 unidades, de un solo uso, para mantener la higiene entre una clienta y otra.']),
   ],
 }
+
+// Stock y visibilidad de ejemplo (null = sin límite). Se editan desde el panel de la demo
+const STOCK = { 8: 4, 13: 0 }
+tienda.productos = tienda.productos.map(p => ({ ...p, stock: STOCK[p.id] ?? 60, visible: true }))

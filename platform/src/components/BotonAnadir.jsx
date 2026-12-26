@@ -5,12 +5,24 @@ import SelectorCantidad from './SelectorCantidad'
 export default function BotonAnadir({ producto }) {
   const carrito = useCarrito()
   const n = carrito.cantidad(producto.id)
+  if (producto.stock === 0) {
+    return (
+      <button
+        type="button"
+        disabled
+        className="h-11 w-full cursor-not-allowed rounded-full border border-demo-text/15 font-demo-body text-sm font-semibold text-demo-muted"
+      >
+        Agotado
+      </button>
+    )
+  }
   if (n > 0) {
     return (
       <SelectorCantidad
         ancho
         valor={n}
         nombre={producto.nombre}
+        sinMas={producto.stock != null && n >= producto.stock}
         onMenos={() => carrito.restar(producto.id)}
         onMas={() => carrito.sumar(producto.id)}
       />

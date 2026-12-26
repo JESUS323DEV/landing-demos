@@ -52,6 +52,8 @@ export default function ProductoModal({ producto, categorias, onCerrar }) {
                 Desde {producto.mayor.desde} uds. <span className="text-demo-primary">{eur(producto.mayor.precio)}</span> la unidad
               </p>
             )}
+            {producto.stock === 0 && <p className="mt-3 font-demo-body text-sm font-semibold text-demo-primary">Agotado por ahora</p>}
+            {producto.stock > 0 && producto.stock <= 5 && <p className="mt-3 font-demo-body text-sm font-semibold text-demo-primary">Quedan {producto.stock} unidades</p>}
             <div className="mt-6 flex flex-col gap-4">
               {parrafos.map((t, i) => (
                 <p key={i} className="font-demo-body text-base leading-relaxed text-demo-muted">{t}</p>

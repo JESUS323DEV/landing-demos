@@ -112,6 +112,7 @@ export default function CarritoPanel() {
                       <SelectorCantidad
                         valor={l.cantidad}
                         nombre={l.producto.nombre}
+                        sinMas={l.producto.stock != null && l.cantidad >= l.producto.stock}
                         onMenos={() => c.restar(l.producto.id)}
                         onMas={() => c.sumar(l.producto.id)}
                       />

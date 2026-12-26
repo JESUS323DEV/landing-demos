@@ -11,6 +11,7 @@ import ProductoModal from '../components/ProductoModal'
 
 export default function DestacadosSection({ config }) {
   const [ver, setVer] = useState(null)
+  if (!config.productos.length) return null
 
   return (
     <section id={config.id} className="bg-demo-surface py-28 md:py-40">

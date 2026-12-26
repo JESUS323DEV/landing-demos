@@ -7,6 +7,7 @@ import Footer from '../components/Footer'
 import TarjetaProducto from '../components/TarjetaProducto'
 import ProductoModal from '../components/ProductoModal'
 import { CarritoProvider } from '../lib/carrito'
+import { catalogoEfectivo } from '../lib/catalogo'
 
 /* Página de catálogo de una demo con tienda (demo.tienda).
    Categorías como enlaces de texto, buscador y orden con una línea fina, y rejilla de productos.
@@ -29,7 +30,7 @@ const limpiar = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g
 
 export default function TiendaPage() {
   const { slug } = useParams()
-  const demo = getDemoBySlug(slug)
+  const demo = useMemo(() => catalogoEfectivo(getDemoBySlug(slug)), [slug])
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0)

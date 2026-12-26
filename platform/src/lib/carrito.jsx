@@ -55,15 +55,16 @@ export function CarritoProvider({ demo, children }) {
   const valor = useMemo(() => {
     if (!productos) return null
     const lineas = productos
-      .filter(p => cantidades[p.id] > 0)
+      .filter(p => cantidades[p.id] > 0 && (p.stock == null || p.stock > 0))
       .map(p => {
-        const cantidad = cantidades[p.id]
+        const cantidad = p.stock == null ? cantidades[p.id] : Math.min(cantidades[p.id], p.stock)
         const unitario = precioUnitario(p, cantidad)
         return { producto: p, cantidad, unitario, mayorista: unitario !== p.precio, centimos: Math.round(unitario * 100) * cantidad }
       })
     const cambiar = (id, delta) =>
       setCantidades(c => {
-        const n = Math.min(MAX, Math.max(0, (c[id] ?? 0) + delta))
+        const stock = productos.find(p => p.id === id)?.stock
+        const n = Math.min(stock == null ? MAX : Math.min(MAX, stock), Math.max(0, (c[id] ?? 0) + delta))
         const nuevo = { ...c }
         if (n) nuevo[id] = n
         else delete nuevo[id]

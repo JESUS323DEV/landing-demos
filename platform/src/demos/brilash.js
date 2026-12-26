@@ -120,6 +120,9 @@ export default {
 
   tienda: { ...tienda, whatsapp: WHATSAPP },
 
+  // Acceso de demostración al panel de la tienda (sin seguridad real: solo para enseñar la demo)
+  panel: { usuario: 'demo', clave: 'demo' },
+
   // Resumen de la tienda en la portada: 6 productos y un botón al catálogo completo
   catalogo: {
     id: 'catalogo',

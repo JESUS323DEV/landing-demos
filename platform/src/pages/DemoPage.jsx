@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react'
+import { useLayoutEffect, useMemo } from 'react'
 import { useParams, useLocation, Link } from 'react-router-dom'
 import { getDemoBySlug } from '../demos'
 import { applyTheme, resetTheme } from '../lib/applyTheme'
@@ -7,6 +7,7 @@ import Footer from '../components/Footer'
 import DemoPager from '../components/DemoPager'
 import DemoHomeButton from '../components/DemoHomeButton'
 import { CarritoProvider } from '../lib/carrito'
+import { catalogoEfectivo } from '../lib/catalogo'
 import {
   HeroSection,
   AboutSection,
@@ -49,7 +50,7 @@ const SECTION_MAP = {
 
 export default function DemoPage() {
   const { slug } = useParams()
-  const demo = getDemoBySlug(slug)
+  const demo = useMemo(() => catalogoEfectivo(getDemoBySlug(slug)), [slug])
   const { state } = useLocation()
 
   // Cada demo se abre desde arriba, aunque vengas de una portada con scroll
