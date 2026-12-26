@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import AvisoCookies from './AvisoCookies'
 
 /* ── Pie de página editorial (opt-in con footer.variant: 'editorial') ──
    Fondo negro y a todo el ancho. Una fila: logo y frase | secciones (en vertical) | redes (en vertical) | botón.
@@ -43,6 +44,8 @@ export default function FooterEditorial({ demo, enPortada = true }) {
             </div>
           </div>
 
+          {/* En móvil, secciones y redes van en dos columnas; desde md se integran en la rejilla principal */}
+          <div className="grid grid-cols-2 gap-6 md:contents">
           <div>
             <p className="mb-5 font-demo-body text-sm text-demo-bg/50">{f.sections?.title ?? 'Secciones'}</p>
             <ul className="flex flex-col gap-3">
@@ -75,6 +78,7 @@ export default function FooterEditorial({ demo, enPortada = true }) {
               ))}
             </ul>
           </div>
+          </div>
 
           {f.cta && (
             <div>
@@ -105,6 +109,7 @@ export default function FooterEditorial({ demo, enPortada = true }) {
           )}
         </div>
       </div>
+      <AvisoCookies demo={demo} />
     </footer>
   )
 }

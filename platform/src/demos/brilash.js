@@ -73,6 +73,11 @@ export default {
 
   legal,
 
+  // Aviso de cookies: solo visual por ahora, la elección se guarda pero aún no conecta con nada
+  cookies: {
+    text: 'Usamos cookies propias para que la tienda funcione y, si lo aceptas, otras para mejorar tu experiencia.',
+  },
+
   footer: {
     variant: 'editorial',
     text: 'Importadores directos de insumos para pestañas. Barcelona, España.',
