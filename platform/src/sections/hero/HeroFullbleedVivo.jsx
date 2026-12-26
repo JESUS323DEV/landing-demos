@@ -107,12 +107,12 @@ export default function HeroFullbleedVivo({ config }) {
             {config.description}
           </p>
 
-          <div className="mt-[clamp(2rem,1.4rem+1.6vw,2.75rem)] flex flex-col gap-3 min-[560px]:flex-row lg:mt-8" style={entra('aparecer', 1000)}>
+          <div className="mt-[clamp(2rem,1.4rem+1.6vw,2.75rem)] flex flex-col items-center gap-3 min-[560px]:flex-row lg:mt-8" style={entra('aparecer', 1000)}>
             {botones.map((b, i) => (
               <EnlaceInterno
                 key={i}
                 href={b.href}
-                className={`${b.visible} items-center justify-center rounded-full px-[clamp(1.75rem,1rem+2vw,2.5rem)] py-[clamp(0.875rem,0.1rem+4vw,1.3rem)] font-demo-body text-[clamp(0.875rem,0.2rem+2.6vw,1.125rem)] font-semibold tracking-wide text-white lg:px-7 lg:py-3.5 lg:text-sm ${
+                className={`${b.visible} w-full max-w-[22rem] items-center justify-center rounded-[2px] px-[clamp(1.75rem,1rem+2vw,2.5rem)] py-[clamp(0.875rem,0.1rem+4vw,1.3rem)] font-demo-body text-[clamp(0.875rem,0.2rem+2.6vw,1.125rem)] font-semibold tracking-wide text-white min-[560px]:w-auto min-[560px]:min-w-[11rem] lg:px-8 lg:py-3.5 lg:text-sm ${
                   b.principal
                     ? 'bg-demo-primary transition-[filter] hover:brightness-90'
                     : 'border border-white/70 transition-colors hover:bg-white/10'

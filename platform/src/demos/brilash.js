@@ -44,7 +44,7 @@ export default {
     { platform: 'tiktok',    href: 'https://tiktok.com/@insumosbrilash' },
     { platform: 'facebook',  href: 'https://facebook.com/insumosbrilash' },
   ],
-  sections: ['hero', 'nosotros', 'catalogo', 'envios', 'faq', 'contacto'],
+  sections: ['hero', 'catalogo', 'nosotros', 'envios', 'faq', 'contacto'],
   nav: {
     logo,
     initials: 'B',
@@ -59,8 +59,8 @@ export default {
     desktopOverlay: true,
     // Los enlaces de escritorio apuntan a secciones que aún no existen: no hacen nada hasta que se construyan
     desktopLinks: [
-      { label: 'Nosotros',        href: '#nosotros' },
       { label: 'Catálogo',        href: '#catalogo' },
+      { label: 'Nosotros',        href: '#nosotros' },
       { label: 'Envíos y pagos',  href: '#envios' },
       { label: 'Preguntas',       href: '#faq' },
       { label: 'Contacto',        href: '#contacto' },
@@ -123,7 +123,7 @@ export default {
   // Resumen de la tienda en la portada: 6 productos y un botón al catálogo completo
   catalogo: {
     id: 'catalogo',
-    title: 'Productos destacados',
+    title: 'Los más vendidos',
     productos: [1, 3, 7, 8, 14, 15].map(id => tienda.productos.find(p => p.id === id)),
     categorias: tienda.categorias,
     cta: { label: 'Ver catálogo completo', href: TIENDA },
