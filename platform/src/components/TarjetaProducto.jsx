@@ -2,11 +2,12 @@ import { eur } from '../lib/carrito'
 import BotonAnadir from './BotonAnadir'
 
 /* Tarjeta de un producto de la tienda: foto, nombre, precio, precio al por mayor y botón de añadir.
-   Al pulsar la foto o el nombre se llama a onVer(producto), que abre la ficha */
+   Al pulsar la foto o el nombre se llama a onVer(producto), que abre la ficha.
+   El texto ocupa el hueco sobrante (flex-1) para que los botones queden alineados en la misma fila aunque un nombre ocupe dos líneas */
 export default function TarjetaProducto({ producto: p, onVer }) {
   return (
-    <article className="group">
-      <button type="button" onClick={() => onVer(p)} aria-label={`Ver ${p.nombre}`} className="block w-full text-left">
+    <article className="group flex h-full flex-col">
+      <button type="button" onClick={() => onVer(p)} aria-label={`Ver ${p.nombre}`} className="flex w-full flex-1 flex-col items-stretch justify-start text-left">
         <div className="aspect-[4/5] overflow-hidden bg-demo-surface">
           <img
             src={p.imagen}
@@ -26,7 +27,7 @@ export default function TarjetaProducto({ producto: p, onVer }) {
           </span>
         )}
       </button>
-      <div className="mt-4"><BotonAnadir producto={p} /></div>
+      <div className="mt-4 shrink-0"><BotonAnadir producto={p} /></div>
     </article>
   )
 }

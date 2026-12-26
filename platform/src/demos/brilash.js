@@ -128,6 +128,7 @@ export default {
     id: 'catalogo',
     title: 'Los más vendidos',
     productos: [1, 3, 7, 8, 14, 15].map(id => tienda.productos.find(p => p.id === id)),
+    packs: { title: 'Packs', productos: [20, 21, 22].map(id => tienda.productos.find(p => p.id === id)) },
     categorias: tienda.categorias,
     cta: { label: 'Ver catálogo completo', href: TIENDA },
   },

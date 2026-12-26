@@ -37,7 +37,11 @@ export function catalogoEfectivo(demo) {
     ...demo,
     tienda: { ...demo.tienda, productos: visibles },
     catalogo: demo.catalogo
-      ? { ...demo.catalogo, productos: demo.catalogo.productos.map(p => visibles.find(v => v.id === p.id)).filter(Boolean) }
+      ? {
+          ...demo.catalogo,
+          productos: demo.catalogo.productos.map(p => visibles.find(v => v.id === p.id)).filter(Boolean),
+          ...(demo.catalogo.packs && { packs: { ...demo.catalogo.packs, productos: demo.catalogo.packs.productos.map(p => visibles.find(v => v.id === p.id)).filter(Boolean) } }),
+        }
       : demo.catalogo,
   }
 }

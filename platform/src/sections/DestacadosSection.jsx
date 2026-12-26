@@ -7,11 +7,12 @@ import ProductoModal from '../components/ProductoModal'
 /* ── Productos destacados: un resumen de la tienda en la portada ──
    Rejilla de pocos productos con las mismas tarjetas y la misma ficha que la tienda, y un botón para ver el catálogo completo.
    Necesita el carrito (CarritoProvider), que ya envuelve la página de la demo.
-   config: id, title, intro (opcional), productos[], categorias[], cta { label, href } */
+   config: id, title, intro (opcional), productos[], packs { title, productos[] } (opcional, debajo de la rejilla), categorias[], cta { label, href } */
 
 export default function DestacadosSection({ config }) {
   const [ver, setVer] = useState(null)
   if (!config.productos.length) return null
+  const packs = config.packs?.productos ?? []
 
   return (
     <section id={config.id} className="bg-demo-surface py-28 md:py-40">
@@ -30,6 +31,21 @@ export default function DestacadosSection({ config }) {
             </li>
           ))}
         </ul>
+
+        {packs.length > 0 && (
+          <div className="mt-20 md:mt-28">
+            <Reveal>
+              <h3 className="font-demo-heading text-[clamp(1.7rem,0.6rem+4vw,2.6rem)] leading-tight tracking-tight text-demo-text">{config.packs.title}</h3>
+            </Reveal>
+            <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-10 md:grid-cols-3 md:gap-x-6 md:gap-y-14">
+              {packs.map((p, i) => (
+                <li key={p.id} className={i === 2 ? 'max-md:hidden' : ''}>
+                  <TarjetaProducto producto={p} onVer={setVer} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {config.cta && (
           <Reveal className="mt-16 flex justify-center md:mt-24">

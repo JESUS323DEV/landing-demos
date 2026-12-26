@@ -22,6 +22,7 @@ export const tienda = {
     { id: 'pegamentos', label: 'Pegamentos' },
     { id: 'pinzas',     label: 'Pinzas' },
     { id: 'accesorios', label: 'Accesorios' },
+    { id: 'packs',      label: 'Packs' },
   ],
   productos: [
     p(1,  'pestanas', 'Pestañas clásicas curva C, 0,15 mm', 9.9,  { desde: 10, precio: 7.9 },  'Bandeja de 16 filas con largos mezclados de 8 a 14 mm.', 5128261, ['Pestañas para la técnica clásica, una por una. La curva C es la más natural: levanta la pestaña sin abrirla demasiado y deja un acabado discreto y limpio.', 'Bandeja de 16 filas con largos mezclados de 8 a 14 mm y grosor de 0,15 mm. Fibra suave y ligera, de negro intenso.']),
@@ -42,6 +43,11 @@ export const tienda = {
 
     p(15, 'accesorios', 'Parches de hidrogel, 50 pares', 6.9, { desde: 10, precio: 5.2 }, 'Protegen la piel y mantienen la pestaña inferior en su sitio.', 8558434, ['Parches de hidrogel sin pelusa que protegen la piel y mantienen apartada la pestaña inferior durante el trabajo.', 'Se adhieren con suavidad, no dejan residuos y son de un solo uso. Caja de 50 pares.']),
     p(16, 'accesorios', 'Cepillos desechables, 100 uds',  4.9, { desde: 10, precio: 3.7 }, 'Para peinar las pestañas antes y después del set.', 5128317, ['Cepillos desechables para peinar las pestañas antes y después del set y retirar restos.', 'Caja de 100 unidades, de un solo uso, para mantener la higiene entre una clienta y otra.']),
+
+    // Packs: artículos independientes (con su propio stock), sin precio al por mayor. El contenido va en la ficha.
+    p(20, 'packs', 'Pack para empezar', 39.9, null, 'Pinzas, pegamento, pestañas y parches para tu primer set.', 5128320, ['Todo lo básico para montar tu primer set clásico sin tener que elegir producto por producto.', 'Incluye: pinza recta de aislamiento, pinza curva de volumen, pegamento extra fuerte de 5 ml, pestañas clásicas curva C de 0,15 mm y parches de hidrogel de 50 pares.', 'Por separado suma 50,50 €. Con el pack ahorras 10,60 €.']),
+    p(21, 'packs', 'Pack de pestañas clásicas surtidas', 26.9, null, 'Curva C, curva D y efecto gato para tener variedad.', 7755525, ['Tres bandejas para cubrir los estilos clásicos más pedidos y no quedarte sin opciones con tus clientas.', 'Incluye: pestañas clásicas curva C de 0,15 mm, pestañas clásicas curva D de 0,15 mm y pestañas efecto gato.', 'Por separado suma 31,70 €. Con el pack ahorras 4,80 €.']),
+    p(22, 'packs', 'Pack de volumen ruso', 44.9, null, 'Abanicos, mega volumen, pegamento de secado rápido y pinza.', 5128269, ['Pensado para quien trabaja volumen y quiere tener a mano lo que más se usa en esos sets.', 'Incluye: abanicos de volumen ruso 2D a 6D, pestañas mega volumen de 0,07 mm, pegamento de secado rápido de 5 ml y pinza curva de volumen.', 'Por separado suma 54,20 €. Con el pack ahorras 9,30 €.']),
   ],
 }
 
